@@ -12,7 +12,7 @@
  *   Biblia.lerRef("sl91:1-3")       // { livro: "sl", cap: 91, vs: [1,2,3] } (sem internet)
  *   Biblia.livro("ROM")             // { slug: "rm", nome: "Romanos", ... }
  *   Biblia.chave("Romanos 8.28")    // "rm 8.28" (chave do enriquecimento)
- *   Biblia.enriquecimento("Rm 8.28") // títulos, eventos, anotações, tags, filmes, imagens, links
+ *   Biblia.enriquecimento("Rm 8.28") // títulos, eventos, anotações, tags, filmes, imagens, links, aulas
  *
  * ATENÇÃO: o arquivo public/biblia.js é GERADO. Edite ferramentas/biblia-cliente.js
  * e rode `node ferramentas/construir.mjs`.
@@ -179,6 +179,8 @@
     filmes: "enriquecimento/glossario/filmes.json",
     imagens: "enriquecimento/glossario/imagens.json",
     links: "enriquecimento/links.json",
+    // aulas em vídeo: um arquivo por capítulo (enriquecimento/aulas/<livro>/<cap>.json)
+    aulas: function (r) { return "enriquecimento/aulas/" + r.livro + "/" + r.cap + ".json"; },
   };
   function intervalosDe(item) {
     if (item.intervalos) return item.intervalos;
@@ -201,7 +203,7 @@
   }
   /**
    * enriquecimento("Rm 8.28") -> { chave, titulos: [...], eventos: [...], anotacoes: [...], tags: [...],
-   *   filmes: [...], imagens: [...], links: [...] }
+   *   filmes: [...], imagens: [...], links: [...], aulas: [...] }
    * enriquecimento("Rm 8.28", ["tags", "links"]) baixa só essas camadas.
    */
   function enriquecimento(ref, camadas) {
@@ -210,7 +212,10 @@
     var nomes = camadas || Object.keys(CAMADAS);
     return Promise.all(nomes.map(function (n) {
       if (!CAMADAS[n]) return Promise.reject(new Error("Camada desconhecida: " + n));
-      return baixar(cfg.base + CAMADAS[n]).then(function (lista) {
+      var porCapitulo = typeof CAMADAS[n] === "function";
+      var url = cfg.base + (porCapitulo ? CAMADAS[n](r) : CAMADAS[n]);
+      var pedido = porCapitulo ? baixar(url).catch(function () { return []; }) : baixar(url);
+      return pedido.then(function (lista) {
         return lista.filter(function (it) { return toca(it, r); });
       });
     })).then(function (res) {

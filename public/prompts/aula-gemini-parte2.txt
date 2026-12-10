@@ -1,0 +1,12 @@
+Continue as anotações do mesmo vídeo, com as mesmas regras (só trechos ditos no vídeo, entre aspas, com o minuto (m:ss-m:ss), texto simples sem markdown).
+
+Agora quero uma SEÇÃO extra no formato abaixo. Escreva a linha SEÇÃO primeiro e depois os itens numerados:
+
+SEÇÃO: #[TEMA, ex.: cantico de Moisés] #descricao literal
+1) Nome da parte (m:ss-m:ss)
+"trecho dito no vídeo" (m:ss-m:ss)
+"trecho dito no vídeo" (m:ss-m:ss)
+2) Nome da parte (m:ss-m:ss)
+"trecho dito no vídeo" (m:ss-m:ss)
+
+Divida em partes na ordem em que aparecem no vídeo.

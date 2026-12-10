@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>Bíblia central</h1>
-  <p class="sub">A Bíblia do Diretório-Biblia. Os outros sites leem o texto daqui. Esta página serve para testar.</p>
+  <p class="sub">A Bíblia do Diretório-Biblia. Os outros sites leem o texto daqui. Esta página serve para testar. · <a href="aulas.html" style="color:var(--destaque)">Aulas em vídeo</a></p>
 
   <h2>Buscar uma referência</h2>
   <form id="f-ref">
@@ -47,7 +47,7 @@
     <button>Buscar</button>
   </form>
   <div class="exemplos">Exemplos:
-    <a>Rm 8.28</a><a>Romanos 8.28-30</a><a>ROM 8.31</a><a>sl91:1-3</a><a>Jó 19.25</a><a>Jo 3.16</a><a>2 Co 1.8</a><a>Gn 7</a><a>1 Co 13</a><a>I Pedro 5.7</a>
+    <a>Rm 8.28</a><a>Romanos 8.28-30</a><a>ROM 8.31</a><a>sl91:1-3</a><a>Jó 19.25</a><a>Jo 3.16</a><a>2 Co 1.8</a><a>Gn 7</a><a>Dt 30.19</a><a>1 Co 13</a><a>I Pedro 5.7</a>
   </div>
   <div class="resultado" id="r-ref"></div>
   <div class="resultado enr" id="r-enr"></div>
@@ -69,7 +69,7 @@
   Biblia.lerRef("Romanos 8.28");      // { livro: "rm", cap: 8, vs: [28] }
   Biblia.livro("ROM").nome;           // "Romanos"
   Biblia.chave("ROM 8.28");           // "rm 8.28"
-  Biblia.enriquecimento("Rm 8.28");   // títulos, eventos, anotações, tags, filmes, imagens, links
+  Biblia.enriquecimento("Rm 8.28");   // títulos, eventos, anotações, tags, filmes, imagens, links, aulas
 &lt;/script&gt;</pre>
   <p>Também dá para baixar o JSON direto: <code><span class="base"></span>almeida/rm/8.json</code> e a tabela de livros em <code><span class="base"></span>dados/livros.json</code>.</p>
 
@@ -110,8 +110,9 @@
       filmes: function (x) { return esc(x.titulo) + (x.ano ? " (" + x.ano + ")" : ""); },
       imagens: function (x) { return '<a href="' + esc(x.imagem) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a>"; },
       links: function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a> <small>" + esc(x.tipo || "") + "</small>"; },
+      aulas: function (x) { return '<a href="aulas.html?ref=' + encodeURIComponent(x.chave) + '">' + esc(x.titulo) + "</a> <small>(" + esc([x.ref, x.curso].filter(Boolean).join(" · ")) + ")</small>"; },
     };
-    var nomes = { titulos: "Títulos", eventos: "Eventos", anotacoes: "Anotações", tags: "Tags", filmes: "Filmes", imagens: "Imagens", links: "Links" };
+    var nomes = { titulos: "Títulos", eventos: "Eventos", anotacoes: "Anotações", tags: "Tags", filmes: "Filmes", imagens: "Imagens", links: "Links", aulas: "Aulas em vídeo" };
     Biblia.enriquecimento(t).then(function (e) {
       var h = Biblia.camadas().filter(function (c) { return e[c].length; }).map(function (c) {
         return "<h3>" + nomes[c] + " (" + e[c].length + ")</h3><ul>" + e[c].slice(0, 12).map(function (x) { return "<li>" + fmt[c](x) + "</li>"; }).join("") + "</ul>";

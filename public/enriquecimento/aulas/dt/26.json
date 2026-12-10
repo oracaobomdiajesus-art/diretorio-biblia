@@ -1,0 +1,65 @@
+[
+ {
+  "formato": "aula-1",
+  "id": "dt-26-aula",
+  "chave": "dt 26",
+  "livro": "dt",
+  "cap": 26,
+  "ref": "Deuteronômio 26",
+  "intervalos": [
+   [
+    "dt",
+    26,
+    null,
+    26,
+    null
+   ]
+  ],
+  "titulo": "Confissões de fé; primícia; dízimos",
+  "video": "",
+  "curso": "",
+  "professor": "",
+  "data": "",
+  "fonte": "manual",
+  "legendas": [],
+  "tags": [],
+  "topicos": [],
+  "linhaDoTempo": [],
+  "palavras": [
+   {
+    "termo": "Arameu",
+    "definicao": "descendente de Abraão (Abraão nasceu em Arã)",
+    "tempos": []
+   },
+   {
+    "termo": "Dízimo trienal",
+    "definicao": "Diferente do dízimo anual, que deveria ser levado ao Santuário Central, no terceiro ano, a pessoa deveria separar 10% de toda a sua produção e distribuí-la localmente entre os necessitados: o órfão, a viúva, o estrangeiro e o levita que vivia na sua terra (18:08-19:08).",
+    "tempos": [
+     "18:08-19:08"
+    ]
+   }
+  ],
+  "conexoes": [
+   {
+    "refs": [
+     "dt 26.17"
+    ],
+    "nota": "+/- \"Hoje fizeste ao senhor Teu Deus prometer que Ele seria o Teu Deus\"",
+    "tempos": []
+   }
+  ],
+  "duvidas": [],
+  "secoes": [],
+  "sermao": [
+   {
+    "texto": "As vezes nos quebramos promessas, mas Deus não quebra promessas e ele prometeu ser o seu Deus.",
+    "tempos": []
+   }
+  ],
+  "rascunho": "",
+  "avisos": [
+   "falta o link do vídeo (sem ele os minutos não viram link)",
+   "Sermão sem minuto: As vezes nos quebramos promessas, mas Deus não quebra promessas e e…"
+  ]
+ }
+]

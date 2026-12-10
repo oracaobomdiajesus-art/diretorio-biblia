@@ -2,6 +2,7 @@
 //   fontes/biblia-almeida.js      -> public/almeida/<livro>/<cap>.json + public/almeida/index.json
 //   ferramentas/livros.mjs        -> public/dados/livros.json
 //   ferramentas/biblia-cliente.js -> public/biblia.js (com a tabela de livros embutida)
+//   public/enriquecimento/aulas/*/ -> public/enriquecimento/aulas/index.json
 //
 // Uso: node ferramentas/construir.mjs
 import fs from "node:fs";
@@ -98,4 +99,8 @@ const cliente = fs.readFileSync(path.join(RAIZ, "ferramentas/biblia-cliente.js")
   .replace("/*@@VERSAO@@*/", versao);
 sai("biblia.js", cliente);
 
-console.log(`OK: ${LIVROS.length} livros, ${totalCaps} capítulos, ${totalVers} versículos, ${Object.keys(exato).length} nomes aceitos.`);
+// ---------- 4. índice das aulas em vídeo ----------
+const { indice } = await import("./aulas.mjs");
+const nAulas = indice().length;
+
+console.log(`OK: ${LIVROS.length} livros, ${totalCaps} capítulos, ${totalVers} versículos, ${Object.keys(exato).length} nomes aceitos, ${nAulas} aula(s) em vídeo.`);

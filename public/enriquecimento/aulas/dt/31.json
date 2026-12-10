@@ -1,0 +1,129 @@
+[
+ {
+  "formato": "aula-1",
+  "id": "dt-31-aula",
+  "chave": "dt 31",
+  "livro": "dt",
+  "cap": 31,
+  "ref": "Deuteronômio 31",
+  "intervalos": [
+   [
+    "dt",
+    31,
+    null,
+    31,
+    null
+   ]
+  ],
+  "titulo": "Deuteronômio 31",
+  "video": "",
+  "curso": "",
+  "professor": "",
+  "data": "",
+  "fonte": "manual",
+  "legendas": [
+   {
+    "tag": "#LinhaDoTempo",
+    "significado": "Sequência cronológica de eventos."
+   },
+   {
+    "tag": "#Topicos",
+    "significado": "Pontos específicos de destaque."
+   },
+   {
+    "tag": "#Lista",
+    "significado": "Enumeração de itens ou passos práticos."
+   },
+   {
+    "tag": "#Despedida",
+    "significado": "Preparação para a transição de liderança."
+   },
+   {
+    "tag": "#Lei",
+    "significado": "Centralidade do texto sagrado na vida do povo."
+   }
+  ],
+  "tags": [
+   "#Biblia",
+   "#Moisés",
+   "#Josué",
+   "#Despedida",
+   "#Lei"
+  ],
+  "topicos": [
+   {
+    "texto": "Transição de liderança: \"Moisés dirigiu ainda todo Israel o discurso seguinte: eis-me hoje com a idade de cento e vinte anos, não posso mais ir e vir\" (0:53-3:04), \"Josué vos conduzirá\" (3:13-3:17).",
+    "tempos": [
+     "0:53-3:04",
+     "3:13-3:17"
+    ]
+   },
+   {
+    "texto": "A leitura solene da Lei: \"ao fim de cada sete anos, no ano da remissão, por ocasião da festa das tendas, dos tabernáculos, quando todo Israel vierem apresentar-se diante do Senhor vosso Deus\" (4:35-4:47), \"tu farás a leitura dessa lei a todo o povo israelita\" (4:53-4:57).",
+    "tempos": [
+     "4:35-4:47",
+     "4:53-4:57"
+    ]
+   },
+   {
+    "texto": "O Testamento de Moisés: \"Moisés escreveu essa lei e deu aos sacerdotes filhos de Levi que levavam a Arca da Aliança do Senhor\" (4:23-4:29), \"tomar este livro da lei e colocá-lo ao lado da Arca da Aliança do Senhor vosso Deus para aí servir de testemunho\" (8:10-8:17).",
+    "tempos": [
+     "4:23-4:29",
+     "8:10-8:17"
+    ]
+   },
+   {
+    "texto": "O Cântico de Moisés: \"escrevei esse cântico, ensinai os israelitas e ponde-o nos seus lábios para que me sirva de testemunho contra eles\" (6:49-6:54).",
+    "tempos": [
+     "6:49-6:54"
+    ]
+   }
+  ],
+  "linhaDoTempo": [
+   {
+    "texto": "Discurso de despedida de Moisés ao povo (2:48);",
+    "tempos": [
+     "2:48"
+    ]
+   },
+   {
+    "texto": "Investidura oficial de Josué como sucessor (3:48);",
+    "tempos": [
+     "3:48"
+    ]
+   },
+   {
+    "texto": "Entrega do Livro da Lei aos sacerdotes levitas (4:23);",
+    "tempos": [
+     "4:23"
+    ]
+   },
+   {
+    "texto": "Redação e ensino do cântico (7:41).",
+    "tempos": [
+     "7:41"
+    ]
+   }
+  ],
+  "palavras": [],
+  "conexoes": [],
+  "duvidas": [],
+  "secoes": [],
+  "sermao": [
+   {
+    "texto": "\"Nada vos atemorize e não os temais, porque o Senhor vosso Deus que marcha à vossa frente, ele não vos deixará nem vos abandonar\" (18:14-18:31).",
+    "tempos": [
+     "18:14-18:31"
+    ]
+   }
+  ],
+  "rascunho": "0) costume judeu: comemorar o dia do perdão de 7 em 7 anos junto com as festas da tendas e dos tabernáculos e fazer a liturgia da lei.\n1) etapas liturgia da lei: oferta de sacrifício, leitura da lei, leitura das bençãos\n2) etapas cântico de Moisés:#?",
+  "avisos": [
+   "falta o link do vídeo (sem ele os minutos não viram link)",
+   "Linha do tempo sem aspas (só pode trecho dito no vídeo): Discurso de despedida de Moisés ao povo (2:48);",
+   "Linha do tempo sem aspas (só pode trecho dito no vídeo): Investidura oficial de Josué como sucessor (3:48);",
+   "Linha do tempo sem aspas (só pode trecho dito no vídeo): Entrega do Livro da Lei aos sacerdotes levitas (4:23);",
+   "Linha do tempo sem aspas (só pode trecho dito no vídeo): Redação e ensino do cântico (7:41)."
+  ]
+ }
+]

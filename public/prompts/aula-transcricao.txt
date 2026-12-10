@@ -1,0 +1,5 @@
+Mostre a transcrição literal do trecho deste vídeo que fala de [ESCREVA AQUI, ex.: Deuteronômio 30], do minuto [m:ss] ao minuto [m:ss].
+Regras: copie exatamente as palavras faladas, sem resumir e sem corrigir. Ponha o minuto no começo de cada frase, assim:
+0:41 frase falada
+0:47 frase falada
+Texto simples, sem markdown.

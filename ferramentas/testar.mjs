@@ -83,6 +83,35 @@ igual("tags Gn 1.1", e4.tags.some((t) => t.chave === "gn 1.1"), true);
 const e5 = await B.enriquecimento("Gn 7", ["filmes"]);
 igual("filmes Gn 7", e5.filmes.length > 0, true);
 
+// aulas em vídeo
+const A = createRequire(import.meta.url)(path.join(RAIZ, "public/aulas.js"));
+const e6 = await B.enriquecimento("Dt 30.19", ["aulas"]);
+igual("aula de Dt 30 aparece em Dt 30.19", e6.aulas.map((a) => a.id), ["dt-30-aula"]);
+const e7 = await B.enriquecimento("Gn 1.1", ["aulas"]);
+igual("capítulo sem aulas volta vazio", e7.aulas, []);
+igual("tempos", A.tempos('"x" (0:41-1:00; 12:06) e (“y”) (1:02:03)'), ["0:41-1:00", "12:06", "1:02:03"]);
+igual("segundos", A.segundos("12:06-12:57"), 726);
+igual("link no minuto", A.linkTempo("https://youtu.be/abcdefghijk?si=x", "1:05"), "https://www.youtube.com/watch?v=abcdefghijk&t=65s");
+const fonte = fs.readFileSync(path.join(RAIZ, "fontes/aulas/deuteronomio-26-33.txt"), "utf8");
+const lidas = A.ler(fonte, { fonte: "manual" }).aulas;
+igual("8 capítulos de Deuteronômio", lidas.map((a) => a.cap), [33, 32, 31, 30, 29, 28, 27, 26]);
+igual("ida e volta (ler -> escrever -> ler)", lidas.map((a) => JSON.stringify(A.ler(A.escrever(a)).aulas[0]) === JSON.stringify(a)), lidas.map(() => true));
+for (const a of lidas) {
+  const f = path.join(RAIZ, "public", A.caminho(a));
+  const gravada = fs.existsSync(f) && JSON.parse(fs.readFileSync(f, "utf8")).find((x) => x.id === a.id);
+  igual(`aula gravada igual à fonte ${a.ref}`, JSON.stringify(gravada), JSON.stringify(a));
+}
+const d32 = lidas.find((a) => a.cap === 32);
+igual("conexão Dt 32.35 -> Rm 12.19", d32.conexoes[0].refs, ["dt 32.35", "rm 12.19"]);
+igual("dúvida com resposta", !!d32.duvidas[0].resposta, true);
+igual("seção numerada", d32.secoes.map((s) => [s.numerada, s.itens.length]), [[true, 4], [true, 8]]);
+const g = A.ler(`## **TÓPICOS GERAIS**\n\n### CABEÇALHO DO TÓPICO\nDeuteronômio Capítulo 30\n* #Biblia\n\nTÓPICOS GERAIS\n- Escolha: "Escolhe pois a vida" (19:15).`).aulas[0];
+igual("formato do protótipo (sem CAPÍTULO:)", [g.chave, g.tags, g.topicos.length], ["dt 30", ["#Biblia"], 1]);
+const v = A.ler('CAPÍTULO: Dt 30\nTÓPICOS GERAIS\n• "Escolhe pois a vida" (19:15).\n• "Frase inventada pela IA" (1:00).').aulas[0];
+igual("verificar contra a transcrição", A.verificar(v, "19:14\nentão escolhe, pois, a vida\n19:20\noutra coisa"), ["Frase inventada pela IA"]);
+const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "public/enriquecimento/aulas/index.json"), "utf8"));
+igual("índice das aulas", idx.map((x) => x.cap), [26, 27, 28, 29, 30, 31, 32, 33]);
+
 // todos os capítulos existem e batem com a tabela
 for (const l of B.livros()) l.versiculos.forEach((n, i) => {
   const f = path.join(RAIZ, "public/almeida", l.slug, `${i + 1}.json`);
