@@ -104,6 +104,9 @@ Cada aula vira um JSON com `id`, `chave` (`"dt 30"`), `intervalos`, `titulo`, `v
 `legendas`, `tags`, `topicos`, `linhaDoTempo`, `palavras`, `conexoes`, `duvidas`, `secoes`, `sermao`, `rascunho` e `avisos`.
 Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00"]`).
 
+Transcrição com minutos: notebook do Colab `ferramentas/colab/transcricao-aula.ipynb` (cópia no Drive, pasta Diretório-Biblia).
+Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude.
+
 `Biblia.enriquecimento("Dt 30.19", ["aulas"])` devolve as aulas do capítulo. Pelo terminal:
 `node ferramentas/aulas.mjs importar fontes/aulas/arquivo.txt --curso "..." --video URL`.
 As primeiras aulas (Deuteronômio 26 a 33) vieram de `fontes/aulas/deuteronomio-26-33.txt`.
