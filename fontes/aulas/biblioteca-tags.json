@@ -1,0 +1,21 @@
+{
+ "_leia": "Base da biblioteca de legendas e tags das aulas. As tags usadas nas aulas entram sozinhas em public/enriquecimento/aulas/biblioteca.json a cada build; aqui só ficam o significado oficial, o tipo (genérica = serve para qualquer aula; específica = só deste assunto) e as grafias que contam como a mesma tag (inclui).",
+ "tags": {
+  "#LinhaDoTempo": { "significado": "Sequência cronológica de eventos.", "tipo": "genérica" },
+  "#Topicos": { "significado": "Pontos específicos de destaque.", "tipo": "genérica" },
+  "#Lista": { "significado": "Enumeração de itens ou passos práticos.", "tipo": "genérica" },
+  "#Palavra": { "significado": "Palavra ou termo explicado no vídeo (hebraico, grego, nome, costume).", "tipo": "genérica" },
+  "#Definicao": { "significado": "Definição dada no vídeo para uma palavra ou ideia.", "tipo": "genérica" },
+  "#Ref": { "significado": "Referência bíblica citada no vídeo.", "tipo": "genérica" },
+  "#Duvida": { "significado": "Pergunta que ficou para pesquisar.", "tipo": "genérica" },
+  "#Resposta": { "significado": "Resposta a uma #Duvida.", "tipo": "genérica" },
+  "#Biblia": { "significado": "Assunto bíblico (marca geral de toda aula).", "tipo": "genérica" },
+  "#Resumo": { "significado": "Síntese de uma parte ou da aula toda.", "tipo": "genérica" },
+  "#DescricaoLiteral": { "significado": "Descrição do texto bíblico com as palavras do vídeo, parte por parte.", "tipo": "genérica" },
+  "#DescricaoResumida": { "significado": "Descrição curta de uma parte do capítulo.", "tipo": "genérica" },
+  "#CostumesDosJudeus": { "significado": "Costumes e leis do povo judeu explicados no vídeo.", "tipo": "genérica" },
+  "#EvolucaoDaAlianca": { "significado": "Como a aliança de Deus com o povo se desenvolve ao longo da Bíblia.", "tipo": "genérica" },
+  "#Alianca": { "significado": "A aliança entre Deus e o povo.", "tipo": "genérica" },
+  "#CanticoDeMoises": { "significado": "O poema lírico de Moisés (Dt 32).", "tipo": "específica", "inclui": ["#Cantico"] }
+ }
+}

@@ -45,6 +45,11 @@
   .lista-aulas { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0; }
   .lista-aulas button { background:#fff; color: var(--destaque); }
   .ok { color: var(--ok); } .erro { color: var(--erro); }
+  .bib { width:100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 13.5px; background:#fff; }
+  .bib th, .bib td { border-bottom: 1px solid var(--linha); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .bib th { color: var(--suave); font-weight: normal; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .bib .var { color: var(--suave); font-size: 12px; }
+  .bib .falta { color: var(--aviso); font-style: italic; }
   footer { margin-top: 40px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--suave); }
 </style>
 </head>
@@ -86,6 +91,15 @@
     <div style="align-self:end"><button id="abrir">Abrir</button></div>
   </div>
   <div id="ver"></div>
+
+  <h2>4. Biblioteca de legendas e tags</h2>
+  <p class="nota">Todas as tags usadas nas aulas (e nas anotações do Glossário), com o significado. A biblioteca cresce sozinha: uma tag nova numa aula salva entra aqui no próximo build, e as genéricas (usadas em 2 aulas ou mais) vão para o fim dos prompts, para o Gemini e o Claude usarem a mesma grafia. Para mudar um significado ou juntar grafias, edite <code>fontes/aulas/biblioteca-tags.json</code>.</p>
+  <div class="linha">
+    <div><label for="b-busca">Procurar</label><input id="b-busca" type="search" placeholder="#Alianca, aliança, Moisés…"></div>
+    <div><label for="b-tipo">Mostrar</label><select id="b-tipo"><option value="">Todas</option><option value="genérica">Genéricas</option><option value="específica">Específicas</option><option value="sem">Sem significado</option></select></div>
+    <div style="align-self:end"><button class="sec" id="b-copiar">Copiar lista das genéricas</button></div>
+  </div>
+  <div id="biblioteca"><p class="nota">Carregando…</p></div>
 
   <footer>Formato <span id="formato"></span>. Os arquivos ficam em <code>public/enriquecimento/aulas/&lt;livro&gt;/&lt;cap&gt;.json</code> no GitHub. Outros sites leem com <code>Biblia.enriquecimento("Dt 30.19", ["aulas"])</code>.</footer>
 </main>
@@ -181,6 +195,52 @@
     return h.join("");
   }
 
+  // ---------- biblioteca de legendas e tags ----------
+  var bibP = null;
+  function carregarBiblioteca() {
+    if (!bibP) bibP = fetch(base + "enriquecimento/aulas/biblioteca.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    return bibP;
+  }
+  function mostrarBiblioteca() {
+    carregarBiblioteca().then(function (bib) {
+      var q = Aulas.chaveTag($("b-busca").value), qt = $("b-busca").value.trim().toLowerCase(), tipo = $("b-tipo").value;
+      var l = bib.filter(function (e) {
+        if (tipo === "sem" ? !e.semSignificado : tipo && e.tipo !== tipo) return false;
+        if (!qt) return true;
+        return [e.tag].concat(e.variantes).some(function (t) { return Aulas.chaveTag(t).indexOf(q) >= 0; }) || (e.significado || "").toLowerCase().indexOf(qt) >= 0;
+      });
+      $("biblioteca").innerHTML = '<p class="nota">' + l.length + " de " + bib.length + " tags.</p>" + (l.length ? '<table class="bib"><tr><th>Tag</th><th>Significado</th><th>Tipo</th><th>Onde</th></tr>' + l.map(function (e) {
+        return "<tr><td><b>" + esc(e.tag) + "</b>" + (e.variantes.length ? '<div class="var">também: ' + esc(e.variantes.join(", ")) + "</div>" : "") + "</td><td>" +
+          (e.significado ? esc(e.significado) : '<span class="falta">sem significado</span>') +
+          (e.outrosSignificados.length ? '<div class="var">outros: ' + esc(e.outrosSignificados.join(" | ")) + "</div>" : "") + "</td><td>" + esc(e.tipo) + "</td><td>" +
+          e.aulas.map(function (a) { return '<a class="liga" href="?ref=' + encodeURIComponent(a.chave) + '">' + esc(Biblia.abreviado(a.chave)) + "</a>"; }).join("") +
+          (e.origens.indexOf("glossário") >= 0 ? '<span class="liga">Glossário</span>' : "") + "</td></tr>";
+      }).join("") + "</table>" : "");
+    });
+  }
+  $("b-busca").addEventListener("input", mostrarBiblioteca);
+  $("b-tipo").addEventListener("change", mostrarBiblioteca);
+  $("b-copiar").addEventListener("click", function (e) {
+    var b = e.target;
+    carregarBiblioteca().then(function (bib) { copiar(Aulas.bibliotecaTexto(bib), b); });
+  });
+  mostrarBiblioteca();
+  // confere as tags da aula convertida com a biblioteca
+  function avisosTags(aulas) {
+    return carregarBiblioteca().then(function (bib) {
+      var h = [];
+      aulas.forEach(function (a) {
+        var c = Aulas.conferirTags(a, bib), li = [];
+        c.grafias.forEach(function (g) { li.push("<li><b>" + esc(g.tag) + "</b> já existe na biblioteca como <b>" + esc(g.biblioteca) + "</b>. Use essa grafia.</li>"); });
+        c.novas.forEach(function (n) {
+          li.push("<li><b>" + esc(n.tag) + "</b> é nova" + (n.significado ? ": " + esc(n.significado.replace(/\.$/, "")) : ". Explique o significado em LEGENDAS") + ". Entra na biblioteca quando a aula for salva.</li>");
+        });
+        if (li.length) h.push('<div class="avisos"><b>' + esc(a.ref || a.titulo) + ": tags</b><ul>" + li.join("") + "</ul></div>");
+      });
+      return h.join("");
+    });
+  }
+
   // ---------- converter ----------
   var convertidas = [];
   function lerArquivo(a) {
@@ -207,6 +267,7 @@
         '<span class="nota" data-status></span></div>'));
     });
     $("saida").innerHTML = h.join("");
+    avisosTags(r.aulas).then(function (t) { if (t) $("saida").insertAdjacentHTML("afterbegin", t); });
     carregarNomes().then(function (nomes) {
       var ruins = [];
       r.aulas.forEach(function (a) {

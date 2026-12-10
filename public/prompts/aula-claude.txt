@@ -25,7 +25,7 @@ FONTE: claude
 
 LEGENDAS
 • #Tag: o que ela significa nesta aula
-(As tags #LinhaDoTempo e #Topicos sempre entram. Crie novas tags quando precisar.)
+(As tags #LinhaDoTempo e #Topicos sempre entram. Use primeiro as tags da BIBLIOTECA DE TAGS no fim deste prompt, com a mesma grafia. Se precisar de uma tag nova, crie e diga o significado aqui: ela entra na biblioteca quando a aula for salva.)
 
 TAGS
 • #Biblia
@@ -55,3 +55,24 @@ SERMÃO PASTORAL
 "a exortação final do professor, com as palavras dele" (m:ss-m:ss). [Dt 30.19]
 
 Quando eu colar a transcrição, faça as anotações. Se o vídeo tiver mais de um capítulo, faça um bloco CAPÍTULO para cada um.
+
+=== BIBLIOTECA DE TAGS ===
+(Tags genéricas já usadas. Use estas grafias. Se precisar de outra, crie em LEGENDAS com o significado: ela entra na biblioteca quando a aula for salva.)
+• #Biblia: Assunto bíblico (marca geral de toda aula).
+• #LinhaDoTempo: Sequência cronológica de eventos.
+• #Topicos: Pontos específicos de destaque.
+• #EvolucaoDaAlianca: Como a aliança de Deus com o povo se desenvolve ao longo da Bíblia.
+• #Alianca: A aliança entre Deus e o povo.
+• #propósito
+• #sentidos
+• #CostumesDosJudeus: Costumes e leis do povo judeu explicados no vídeo.
+• #DescricaoLiteral: Descrição do texto bíblico com as palavras do vídeo, parte por parte.
+• #DescricaoResumida: Descrição curta de uma parte do capítulo.
+• #Lista: Enumeração de itens ou passos práticos.
+• #Resumo: Síntese de uma parte ou da aula toda.
+• #Definicao: Definição dada no vídeo para uma palavra ou ideia.
+• #Duvida: Pergunta que ficou para pesquisar.
+• #Palavra: Palavra ou termo explicado no vídeo (hebraico, grego, nome, costume).
+• #Ref: Referência bíblica citada no vídeo.
+• #Resposta: Resposta a uma #Duvida.
+=== FIM DA BIBLIOTECA ===

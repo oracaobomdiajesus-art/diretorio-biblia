@@ -406,6 +406,92 @@
     return out;
   }
 
+  // ---------- biblioteca de legendas e tags ----------
+  // Junta as tags de todas as aulas (e as etiquetas do Glossário) numa lista que cresce sozinha.
+  // Grafias diferentes da mesma tag (#Alianca, #alianca, #aliança) ficam juntas pela chave.
+  function chaveTag(t) {
+    return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/^#/, "").replace(/[\s_\-.]+/g, "");
+  }
+  // todas as tags de uma aula: legendas (com o significado), TAGS e as # dos títulos das seções
+  function tagsDe(x) {
+    var out = [];
+    (x.legendas || []).forEach(function (l) { out.push({ tag: l.tag, onde: "legenda", significado: l.significado || "" }); });
+    (x.tags || []).forEach(function (t) { out.push({ tag: t, onde: "tags" }); });
+    (x.secoes || []).forEach(function (s) { (s.tags || []).forEach(function (t) { out.push({ tag: t, onde: "seção" }); }); });
+    return out.filter(function (o) { return chaveTag(o.tag); });
+  }
+  // base: { "#Tag": { significado, tipo: "genérica"|"específica", inclui: ["#OutraGrafia"] } }
+  // fontes: [{ id, ref, tags: [{tag, onde, significado}] , origem }]
+  function biblioteca(base, fontes) {
+    var por = {}, apelido = {};
+    function entrada(tag) {
+      var c = chaveTag(tag);
+      c = apelido[c] || c;
+      if (!por[c]) por[c] = { tag: tag, chave: c, significado: "", outrosSignificados: [], tipo: "", variantes: [], usos: 0, aulas: [], origens: [], _f: {} , _base: false };
+      return por[c];
+    }
+    Object.keys(base || {}).forEach(function (t) {
+      var b = base[t] || {}, e = entrada(t);
+      e.tag = t; e._base = true; e.significado = b.significado || ""; e.tipo = b.tipo || "";
+      if (e.origens.indexOf("base") < 0) e.origens.push("base");
+      (b.inclui || []).forEach(function (o) { apelido[chaveTag(o)] = e.chave; });
+    });
+    (fontes || []).forEach(function (f) {
+      var vistas = {};
+      f.tags.forEach(function (o) {
+        var e = entrada(o.tag);
+        if (e.variantes.indexOf(o.tag) < 0 && o.tag !== e.tag) e.variantes.push(o.tag);
+        e._f[o.tag] = (e._f[o.tag] || 0) + (o.onde === "legenda" ? 100 : 1) + (/[A-ZÀ-Ú]/.test(o.tag) ? 10 : 0) - (/\s/.test(o.tag) ? 5 : 0);
+        var sig = (o.significado || "").trim();
+        if (sig) {
+          if (!e.significado) e.significado = sig;
+          else if (sig !== e.significado && e.outrosSignificados.indexOf(sig) < 0) e.outrosSignificados.push(sig);
+        }
+        if (!vistas[e.chave]) {
+          vistas[e.chave] = 1; e.usos++;
+          if (f.id && e.aulas.every(function (a) { return a.id !== f.id; })) e.aulas.push({ id: f.id, chave: f.chave || "", ref: f.ref || "" });
+        }
+        if (e.origens.indexOf(f.origem || "aulas") < 0) e.origens.push(f.origem || "aulas");
+      });
+    });
+    return Object.keys(por).map(function (c) {
+      var e = por[c];
+      if (!e._base) {
+        // a grafia preferida: a da legenda, depois a com maiúsculas e sem espaço, depois a mais usada
+        var melhor = Object.keys(e._f).sort(function (a, b) { return e._f[b] - e._f[a]; })[0];
+        if (melhor && melhor !== e.tag) { e.variantes = e.variantes.filter(function (v) { return v !== melhor; }); e.variantes.push(e.tag); e.tag = melhor; }
+      }
+      e.variantes = e.variantes.filter(function (v, i, l) { return v !== e.tag && l.indexOf(v) === i; }).sort();
+      // genérica: marcada na base ou usada em 2 aulas ou mais (as etiquetas do Glossário contam só como uso)
+      if (!e.tipo) e.tipo = e.aulas.length >= 2 ? "genérica" : "específica";
+      e.semSignificado = !e.significado;
+      delete e._f; delete e._base;
+      return e;
+    }).sort(function (a, b) { return (a.tipo === b.tipo ? 0 : a.tipo === "genérica" ? -1 : 1) || b.usos - a.usos || a.chave.localeCompare(b.chave); });
+  }
+  // confere as tags de uma aula com a biblioteca: grafia diferente e tags novas
+  function conferirTags(x, bib) {
+    var por = {}, out = { grafias: [], novas: [] }, vistas = {};
+    (bib || []).forEach(function (e) {
+      por[e.chave] = e;
+      e.variantes.forEach(function (v) { por[chaveTag(v)] = e; });
+    });
+    tagsDe(x).forEach(function (o) {
+      if (vistas[o.tag]) return;
+      vistas[o.tag] = 1;
+      var e = por[chaveTag(o.tag)];
+      if (!e) out.novas.push(o);
+      else if (e.tag !== o.tag) out.grafias.push({ tag: o.tag, biblioteca: e.tag });
+    });
+    return out;
+  }
+  // a lista que vai no fim dos prompts
+  function bibliotecaTexto(bib, todas) {
+    return (bib || []).filter(function (e) { return todas || e.tipo === "genérica"; }).map(function (e) {
+      return "• " + e.tag + (e.significado ? ": " + e.significado : "");
+    }).join("\n");
+  }
+
   function mesclar(lista, aula) {
     var l = (lista || []).filter(function (x) { return x.id !== aula.id; });
     l.push(aula);
@@ -417,6 +503,7 @@
     formato: FORMATO,
     ler: ler, escrever: escrever, ligacoes: ligacoes, separarLiga: separarLiga, verificar: verificar, citacoes: citacoes, mesclar: mesclar, caminho: caminho,
     tempos: tempos, segundos: segundos, idVideo: idVideo, linkTempo: linkTempo,
+    chaveTag: chaveTag, tagsDe: tagsDe, biblioteca: biblioteca, conferirTags: conferirTags, bibliotecaTexto: bibliotecaTexto,
   };
   if (typeof module === "object" && module.exports) module.exports = raiz.Aulas;
 })(typeof window !== "undefined" ? window : globalThis);

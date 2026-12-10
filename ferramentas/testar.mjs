@@ -120,6 +120,20 @@ igual("aviso quando falta referência", A.ler('CAPÍTULO: Dt 30\nTÓPICOS GERAIS
 const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "public/enriquecimento/aulas/index.json"), "utf8"));
 igual("índice das aulas", idx.map((x) => x.cap), [26, 27, 28, 29, 30, 31, 32, 33]);
 
+// biblioteca de legendas e tags
+const bib = JSON.parse(fs.readFileSync(path.join(RAIZ, "public/enriquecimento/aulas/biblioteca.json"), "utf8"));
+const naBib = (t) => bib.find((e) => e.tag === t);
+igual("biblioteca junta grafias (#Alianca/#alianca)", naBib("#Alianca").variantes, ["#alianca"]);
+igual("biblioteca junta #Cantico com #CanticoDeMoises", naBib("#CanticoDeMoises").variantes.includes("#Cantico"), true);
+igual("#Biblia é genérica e aparece nas 4 aulas", [naBib("#Biblia").tipo, naBib("#Biblia").aulas.length], ["genérica", 4]);
+igual("#LinhaDoTempo tem o significado da legenda", naBib("#LinhaDoTempo").significado, "Sequência cronológica de eventos.");
+igual("etiqueta do Glossário entra na biblioteca", naBib("#Biblia").variantes.includes("#BIBLIA") && naBib("#SOFRIMENTO").tipo, "específica");
+const nova = A.ler("CAPÍTULO: Dt 30\nLEGENDAS\n• #Promessa: Promessa de Deus ao povo.\nTAGS\n• #alianca\n• #Biblia").aulas[0];
+igual("conferir tags: grafia e tag nova", A.conferirTags(nova, bib), { grafias: [{ tag: "#alianca", biblioteca: "#Alianca" }], novas: [{ tag: "#Promessa", onde: "legenda", significado: "Promessa de Deus ao povo." }] });
+const cresce = A.biblioteca({}, [{ id: "a", tags: A.tagsDe(nova) }, { id: "b", tags: [{ tag: "#promessa", onde: "tags" }] }]);
+igual("tag nova usada em 2 aulas vira genérica", cresce.find((e) => e.chave === "promessa"), { tag: "#Promessa", chave: "promessa", significado: "Promessa de Deus ao povo.", outrosSignificados: [], tipo: "genérica", variantes: ["#promessa"], usos: 2, aulas: [{ id: "a", chave: "", ref: "" }, { id: "b", chave: "", ref: "" }], origens: ["aulas"], semSignificado: false });
+igual("prompts trazem a biblioteca", ["aula-gemini", "aula-claude"].map((n) => fs.readFileSync(path.join(RAIZ, "public/prompts", n + ".txt"), "utf8").includes("• #LinhaDoTempo: Sequência cronológica de eventos.")), [true, true]);
+
 // todos os capítulos existem e batem com a tabela
 for (const l of B.livros()) l.versiculos.forEach((n, i) => {
   const f = path.join(RAIZ, "public/almeida", l.slug, `${i + 1}.json`);

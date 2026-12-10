@@ -1,0 +1,802 @@
+[
+ {
+  "tag": "#Biblia",
+  "chave": "biblia",
+  "significado": "Assunto bíblico (marca geral de toda aula).",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#BIBLIA"
+  ],
+  "usos": 9,
+  "aulas": [
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   },
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   },
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   },
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas",
+   "glossário"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#LinhaDoTempo",
+  "chave": "linhadotempo",
+  "significado": "Sequência cronológica de eventos.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#linha do tempo"
+  ],
+  "usos": 6,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   },
+   {
+    "id": "dt-29-curso-biblico-padre-juarez",
+    "chave": "dt 29",
+    "ref": "Deuteronômio 29"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   },
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   },
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   },
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Topicos",
+  "chave": "topicos",
+  "significado": "Pontos específicos de destaque.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#topicos"
+  ],
+  "usos": 6,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   },
+   {
+    "id": "dt-29-curso-biblico-padre-juarez",
+    "chave": "dt 29",
+    "ref": "Deuteronômio 29"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   },
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   },
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   },
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#EvolucaoDaAlianca",
+  "chave": "evolucaodaalianca",
+  "significado": "Como a aliança de Deus com o povo se desenvolve ao longo da Bíblia.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#evolução da aliança"
+  ],
+  "usos": 3,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   },
+   {
+    "id": "dt-29-curso-biblico-padre-juarez",
+    "chave": "dt 29",
+    "ref": "Deuteronômio 29"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Alianca",
+  "chave": "alianca",
+  "significado": "A aliança entre Deus e o povo.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#alianca"
+  ],
+  "usos": 2,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#propósito",
+  "chave": "proposito",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 2,
+  "aulas": [
+   {
+    "id": "dt-29-curso-biblico-padre-juarez",
+    "chave": "dt 29",
+    "ref": "Deuteronômio 29"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#sentidos",
+  "chave": "sentidos",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 2,
+  "aulas": [
+   {
+    "id": "dt-29-curso-biblico-padre-juarez",
+    "chave": "dt 29",
+    "ref": "Deuteronômio 29"
+   },
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#CostumesDosJudeus",
+  "chave": "costumesdosjudeus",
+  "significado": "Costumes e leis do povo judeu explicados no vídeo.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#costumes dos judeus"
+  ],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#DescricaoLiteral",
+  "chave": "descricaoliteral",
+  "significado": "Descrição do texto bíblico com as palavras do vídeo, parte por parte.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#descricao literal"
+  ],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#DescricaoResumida",
+  "chave": "descricaoresumida",
+  "significado": "Descrição curta de uma parte do capítulo.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#descricao resumida"
+  ],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Lista",
+  "chave": "lista",
+  "significado": "Enumeração de itens ou passos práticos.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Resumo",
+  "chave": "resumo",
+  "significado": "Síntese de uma parte ou da aula toda.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [
+   "#resumo"
+  ],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Definicao",
+  "chave": "definicao",
+  "significado": "Definição dada no vídeo para uma palavra ou ideia.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 0,
+  "aulas": [],
+  "origens": [
+   "base"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Duvida",
+  "chave": "duvida",
+  "significado": "Pergunta que ficou para pesquisar.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 0,
+  "aulas": [],
+  "origens": [
+   "base"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Palavra",
+  "chave": "palavra",
+  "significado": "Palavra ou termo explicado no vídeo (hebraico, grego, nome, costume).",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 0,
+  "aulas": [],
+  "origens": [
+   "base"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Ref",
+  "chave": "ref",
+  "significado": "Referência bíblica citada no vídeo.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 0,
+  "aulas": [],
+  "origens": [
+   "base"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Resposta",
+  "chave": "resposta",
+  "significado": "Resposta a uma #Duvida.",
+  "outrosSignificados": [],
+  "tipo": "genérica",
+  "variantes": [],
+  "usos": 0,
+  "aulas": [],
+  "origens": [
+   "base"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#DL",
+  "chave": "dl",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 5,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#SOFRIMENTO",
+  "chave": "sofrimento",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 5,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#ANCESTRALIDADE",
+  "chave": "ancestralidade",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Bencaos",
+  "chave": "bencaos",
+  "significado": "Bênçãos de Moisés sobre as doze tribos de Israel.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#CanticoDeMoises",
+  "chave": "canticodemoises",
+  "significado": "O poema lírico de Moisés (Dt 32).",
+  "outrosSignificados": [
+   "O poema lírico de Moisés."
+  ],
+  "tipo": "específica",
+  "variantes": [
+   "#Cantico",
+   "#CânticoDeMoisés",
+   "#cantico de Moisés"
+  ],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "base",
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#caracteristicas",
+  "chave": "caracteristicas",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-28-curso-biblico-padre-juarez",
+    "chave": "dt 28",
+    "ref": "Deuteronômio 28"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#COMPARAÇÃO",
+  "chave": "comparacao",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#CRISTÃ",
+  "chave": "crista",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Despedida",
+  "chave": "despedida",
+  "significado": "Preparação para a transição de liderança.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#DozeTribos",
+  "chave": "dozetribos",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Escolha",
+  "chave": "escolha",
+  "significado": "Foco no livre-arbítrio.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Fidelidade",
+  "chave": "fidelidade",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Jesurum",
+  "chave": "jesurum",
+  "significado": "Apelido carinhoso dado a Israel.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-33-curso-biblico-padre-juarez",
+    "chave": "dt 33",
+    "ref": "Deuteronômio 33"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Josué",
+  "chave": "josue",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Lei",
+  "chave": "lei",
+  "significado": "Centralidade do texto sagrado na vida do povo.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Moisés",
+  "chave": "moises",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-31-curso-biblico-padre-juarez",
+    "chave": "dt 31",
+    "ref": "Deuteronômio 31"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Rochedo",
+  "chave": "rochedo",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#TABELA",
+  "chave": "tabela",
+  "significado": "",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [],
+  "origens": [
+   "glossário"
+  ],
+  "semSignificado": true
+ },
+ {
+  "tag": "#Ternura",
+  "chave": "ternura",
+  "significado": "Amor divino manifesto.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-30-curso-biblico-padre-juarez",
+    "chave": "dt 30",
+    "ref": "Deuteronômio 30"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ },
+ {
+  "tag": "#Transicao",
+  "chave": "transicao",
+  "significado": "Mudança de liderança para Josué.",
+  "outrosSignificados": [],
+  "tipo": "específica",
+  "variantes": [],
+  "usos": 1,
+  "aulas": [
+   {
+    "id": "dt-32-curso-biblico-padre-juarez",
+    "chave": "dt 32",
+    "ref": "Deuteronômio 32"
+   }
+  ],
+  "origens": [
+   "aulas"
+  ],
+  "semSignificado": false
+ }
+]

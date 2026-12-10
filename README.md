@@ -119,6 +119,14 @@ em `enriquecimento/aulas/ancoras.json` (títulos e eventos ganham os versículos
 `Biblia.enriquecimento("Rm 12.19", ["aulasLigadas"])` acha as notas de qualquer aula ligadas àquele versículo.
 O índice e as ligações são refeitos sozinhos a cada publicação no Cloudflare (`build.command` no `wrangler.jsonc`).
 
+**Biblioteca de legendas e tags.** `enriquecimento/aulas/biblioteca.json` junta as tags de todas as aulas (legendas, TAGS e as # das
+seções) e as etiquetas das anotações do Glossário, com significado, grafias diferentes (`#Alianca`, `#alianca`), aulas onde aparece e
+tipo: **genérica** (serve para qualquer aula: marcada na base ou usada em 2 aulas ou mais) ou **específica**. Ela cresce sozinha: tag nova
+numa aula salva entra no próximo build. A base editável é `fontes/aulas/biblioteca-tags.json` (significado oficial, tipo e `inclui`
+para juntar grafias). O build também reescreve a lista das genéricas nos prompts, entre `=== BIBLIOTECA DE TAGS ===` e
+`=== FIM DA BIBLIOTECA ===`, para o Gemini e o Claude usarem as mesmas grafias e criarem tags novas só em LEGENDAS, com o significado.
+A página de aulas mostra a biblioteca (com busca) e, ao converter, avisa tag com outra grafia e tag nova.
+
 Transcrição com minutos: notebook do Colab `ferramentas/colab/transcricao-aula.ipynb` (cópia no Drive, pasta Diretório-Biblia).
 Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude,
 já com o texto do capítulo e os títulos e eventos dele, para o agente fazer as ligações.
