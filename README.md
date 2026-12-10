@@ -36,10 +36,41 @@ A mesma referência pode vir em qualquer formato dos projetos:
 Tudo o que for ligado a um versículo (anotações, tags, títulos, links de Notion/Drive/YouTube/Pinterest, mídias)
 usa a chave `livro cap.vers`, em minúsculas: `rm 8.28`. `Biblia.chave("Romanos 8.28")` devolve essa chave.
 
+## Enriquecimento
+
+Tudo o que se liga a um versículo fica em `public/enriquecimento/`:
+
+| Arquivo | O que é | Onde se edita |
+|---|---|---|
+| `glossario/titulos.json` | Títulos das seções (2.858) | Glossário (`contexto-biblia.js`) |
+| `glossario/eventos.json` | Eventos e personagens (514) | Glossário (`contexto-biblia.js`) |
+| `glossario/anotacoes.json` | Anotações das aulas (sem as linhas de exemplo) | Glossário (`anotacoes.js`) |
+| `glossario/tags.json` | Tags dos versículos (708) | Glossário (`tags-versiculos.js`) |
+| `glossario/filmes.json` | Filmes por capítulo | Glossário (`filmes-biblicos.js`) |
+| `glossario/imagens.json` | Imagens (Pinterest) | Glossário (`imagens-biblicas.js`) |
+| `links.json` | Atalhos para Notion, Drive, YouTube, Pinterest… | Aqui |
+
+Para atualizar a pasta `glossario/` depois de mudar algo no Glossário:
+`node ferramentas/importar-glossario.mjs caminho/do/glossario-estudo-biblico`.
+
+Cada item tem `chave` (`"rm 8.28"`) e `intervalos`: `[livro, capInicial, versInicial, capFinal, versFinal]`
+(versículo `null` = capítulo inteiro).
+
+Formato de `links.json`:
+
+```json
+[
+  { "chave": "rm 8.28", "tipo": "youtube", "titulo": "Pregação sobre Rm 8.28", "url": "https://www.youtube.com/..." },
+  { "chave": "sl 23",   "tipo": "notion",  "titulo": "Estudo do Salmo 23",      "url": "https://app.notion.com/..." }
+]
+```
+
+`Biblia.enriquecimento("Rm 8.28")` devolve tudo o que toca esse versículo, camada por camada.
+
 ## Usar em outro site
 
 ```html
-<script src="https://ENDERECO-DA-BIBLIA-CENTRAL/biblia.js"></script>
+<script src="https://diretorio-biblia.oracaobomdiajesus.workers.dev/biblia.js"></script>
 <script>
   Biblia.versiculo("Rm 8.28").then(function (r) {
     r.rotulo;      // "Romanos 8.28"
@@ -54,6 +85,9 @@ usa a chave `livro cap.vers`, em minúsculas: `rm 8.28`. `Biblia.chave("Romanos 
   Biblia.rotulo("rm 8.28-30");     // "Romanos 8.28-30"
   Biblia.abreviado("Romanos 8.28");// "Rm 8.28"
   Biblia.chaves("Rm 8.28-30");     // ["rm 8.28", "rm 8.29", "rm 8.30"]
+  Biblia.enriquecimento("Rm 8.28").then(function (e) {
+    e.titulos; e.eventos; e.anotacoes; e.tags; e.filmes; e.imagens; e.links;
+  });
 </script>
 ```
 
@@ -70,6 +104,10 @@ Os arquivos de `public/almeida`, `public/dados/livros.json` e `public/biblia.js`
 
 Para ver a página de teste no computador: `npx wrangler dev` (ou qualquer servidor estático apontando para `public/`).
 
+## Endereço
+
+https://diretorio-biblia.oracaobomdiajesus.workers.dev
+
 ## Publicar no Cloudflare
 
 No painel do Cloudflare: **Workers & Pages → Create → Import a repository → diretorio-biblia**.
@@ -77,7 +115,6 @@ Não precisa de comando de build; o `wrangler.jsonc` já diz que a pasta publica
 
 ## Próximos passos
 
-- Camada de enriquecimento por versículo (anotações, tags e títulos/eventos do Glossário; links de Notion, Drive, YouTube, Pinterest).
 - Mídias e tags de IA da planilha Biblioteca de Match (guardando o `id_midia` do Pixabay, não a URL).
 - PR no Glossário para ler o texto daqui.
 - Painel de trabalho com os atalhos.

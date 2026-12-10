@@ -23,6 +23,10 @@
   .resultado .meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--suave); margin-top: 10px; }
   .erro { color: #a3271c; font-family: system-ui, sans-serif; }
   sup { color: var(--suave); font-family: system-ui, sans-serif; font-size: 11px; margin-right: 2px; }
+  .enr { font-family: system-ui, sans-serif; font-size: 14px; }
+  .enr h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 12px 0 4px; }
+  .enr h3:first-child { margin-top: 0; }
+  .enr ul { margin: 0; padding-left: 18px; }
   .leitor p { margin: 0 0 6px; }
   pre { background:#2b2118; color:#f3eadb; padding: 14px 16px; border-radius: 8px; overflow:auto; font-size: 13px; line-height: 1.5; }
   table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 13px; }
@@ -43,9 +47,10 @@
     <button>Buscar</button>
   </form>
   <div class="exemplos">Exemplos:
-    <a>Rm 8.28</a><a>Romanos 8.28-30</a><a>ROM 8.31</a><a>sl91:1-3</a><a>Jó 19.25</a><a>Jo 3.16</a><a>1 Co 13</a><a>I Pedro 5.7</a>
+    <a>Rm 8.28</a><a>Romanos 8.28-30</a><a>ROM 8.31</a><a>sl91:1-3</a><a>Jó 19.25</a><a>Jo 3.16</a><a>2 Co 1.8</a><a>Gn 7</a><a>1 Co 13</a><a>I Pedro 5.7</a>
   </div>
   <div class="resultado" id="r-ref"></div>
+  <div class="resultado enr" id="r-enr"></div>
 
   <h2>Ler um capítulo</h2>
   <form id="f-cap">
@@ -64,6 +69,7 @@
   Biblia.lerRef("Romanos 8.28");      // { livro: "rm", cap: 8, vs: [28] }
   Biblia.livro("ROM").nome;           // "Romanos"
   Biblia.chave("ROM 8.28");           // "rm 8.28"
+  Biblia.enriquecimento("Rm 8.28");   // títulos, eventos, anotações, tags, filmes, imagens, links
 &lt;/script&gt;</pre>
   <p>Também dá para baixar o JSON direto: <code><span class="base"></span>almeida/rm/8.json</code> e a tabela de livros em <code><span class="base"></span>dados/livros.json</code>.</p>
 
@@ -90,6 +96,27 @@
       out.innerHTML = '<div class="ref">' + esc(r.rotulo) + '</div>' +
         r.versiculos.map(function (v) { return "<sup>" + v.v + "</sup>" + esc(v.texto); }).join(" ") +
         '<div class="meta">chave: ' + esc(r.chave) + " · lerRef: " + esc(JSON.stringify(Biblia.lerRef(t))) + "</div>";
+    }).catch(function (e) { out.innerHTML = '<span class="erro">' + esc(e.message) + "</span>"; });
+    enriquecer(t);
+  }
+  function enriquecer(t) {
+    var out = $("r-enr");
+    out.innerHTML = "Carregando enriquecimento…";
+    var fmt = {
+      titulos: function (x) { return esc(x.titulo) + " <small>(" + esc(x.chave) + ")</small>"; },
+      eventos: function (x) { return esc(x.titulo) + (x.personagens.length ? " · " + esc(x.personagens.join(", ")) : "") + " <small>(" + esc(x.chave) + ")</small>"; },
+      anotacoes: function (x) { return esc(x.pergunta || x.chave || x.nota || x.id) + " <small>(" + esc(x.curso + " · " + x.livro + " · lição " + x.licao) + ")</small>"; },
+      tags: function (x) { return "<b>" + esc(x.ref) + ":</b> " + esc(x.tags); },
+      filmes: function (x) { return esc(x.titulo) + (x.ano ? " (" + x.ano + ")" : ""); },
+      imagens: function (x) { return '<a href="' + esc(x.imagem) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a>"; },
+      links: function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a> <small>" + esc(x.tipo || "") + "</small>"; },
+    };
+    var nomes = { titulos: "Títulos", eventos: "Eventos", anotacoes: "Anotações", tags: "Tags", filmes: "Filmes", imagens: "Imagens", links: "Links" };
+    Biblia.enriquecimento(t).then(function (e) {
+      var h = Biblia.camadas().filter(function (c) { return e[c].length; }).map(function (c) {
+        return "<h3>" + nomes[c] + " (" + e[c].length + ")</h3><ul>" + e[c].slice(0, 12).map(function (x) { return "<li>" + fmt[c](x) + "</li>"; }).join("") + "</ul>";
+      }).join("");
+      out.innerHTML = h || '<span style="color:var(--suave)">Nenhum enriquecimento para ' + esc(e.ref) + " ainda.</span>";
     }).catch(function (e) { out.innerHTML = '<span class="erro">' + esc(e.message) + "</span>"; });
   }
   $("f-ref").addEventListener("submit", function (e) { e.preventDefault(); buscar(); });

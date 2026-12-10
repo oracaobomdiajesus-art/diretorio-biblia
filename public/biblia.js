@@ -2,7 +2,7 @@
  * biblia.js — cliente da Bíblia central (Diretório-Biblia)
  *
  * Inclua no seu site:
- *   <script src="https://ENDERECO-DA-BIBLIA-CENTRAL/biblia.js"></script>
+ *   <script src="https://diretorio-biblia.oracaobomdiajesus.workers.dev/biblia.js"></script>
  *
  * Uso:
  *   Biblia.versiculo("Rm 8.28").then(function (r) { console.log(r.texto); });
@@ -12,6 +12,7 @@
  *   Biblia.lerRef("sl91:1-3")       // { livro: "sl", cap: 91, vs: [1,2,3] } (sem internet)
  *   Biblia.livro("ROM")             // { slug: "rm", nome: "Romanos", ... }
  *   Biblia.chave("Romanos 8.28")    // "rm 8.28" (chave do enriquecimento)
+ *   Biblia.enriquecimento("Rm 8.28") // títulos, eventos, anotações, tags, filmes, imagens, links
  *
  * ATENÇÃO: o arquivo public/biblia.js é GERADO. Edite ferramentas/biblia-cliente.js
  * e rode `node ferramentas/construir.mjs`.
@@ -166,6 +167,59 @@
     });
   }
 
+
+  // ---------- enriquecimento ----------
+  // Cada camada é uma lista de itens com "intervalos" ([livro, capIni, vIni|null, capFim, vFim|null])
+  // ou só com "chave" ("rm 8.28").
+  var CAMADAS = {
+    titulos: "enriquecimento/glossario/titulos.json",
+    eventos: "enriquecimento/glossario/eventos.json",
+    anotacoes: "enriquecimento/glossario/anotacoes.json",
+    tags: "enriquecimento/glossario/tags.json",
+    filmes: "enriquecimento/glossario/filmes.json",
+    imagens: "enriquecimento/glossario/imagens.json",
+    links: "enriquecimento/links.json",
+  };
+  function intervalosDe(item) {
+    if (item.intervalos) return item.intervalos;
+    var r = lerRef(item.chave);
+    if (!r) return [];
+    if (!r.vs) return [[r.livro, r.cap, null, r.cap, null]];
+    return [[r.livro, r.cap, r.vs[0], r.cap, r.vs[r.vs.length - 1]]];
+  }
+  // posição comparável: capítulo * 1000 + versículo
+  function toca(item, r) {
+    var vs = r.vs || [0, 999];
+    var ini = r.cap * 1000 + vs[0], fim = r.cap * 1000 + vs[vs.length - 1];
+    return intervalosDe(item).some(function (x) {
+      if (x[0] !== r.livro) return false;
+      var a = x[1] * 1000 + (x[2] == null ? 0 : x[2]), b = x[3] * 1000 + (x[4] == null ? 999 : x[4]);
+      if (b < ini || a > fim) return false;
+      if (!r.vs) return true;
+      return r.vs.some(function (v) { var p = r.cap * 1000 + v; return p >= a && p <= b; });
+    });
+  }
+  /**
+   * enriquecimento("Rm 8.28") -> { chave, titulos: [...], eventos: [...], anotacoes: [...], tags: [...],
+   *   filmes: [...], imagens: [...], links: [...] }
+   * enriquecimento("Rm 8.28", ["tags", "links"]) baixa só essas camadas.
+   */
+  function enriquecimento(ref, camadas) {
+    var r = lerRef(ref);
+    if (!r) return Promise.reject(new Error("Referência não encontrada: " + ref));
+    var nomes = camadas || Object.keys(CAMADAS);
+    return Promise.all(nomes.map(function (n) {
+      if (!CAMADAS[n]) return Promise.reject(new Error("Camada desconhecida: " + n));
+      return baixar(cfg.base + CAMADAS[n]).then(function (lista) {
+        return lista.filter(function (it) { return toca(it, r); });
+      });
+    })).then(function (res) {
+      var o = { ref: abreviado(r), chave: chave(r) };
+      nomes.forEach(function (n, i) { o[n] = res[i]; });
+      return o;
+    });
+  }
+
   raiz.Biblia = {
     versao: VERSAO,
     config: config,
@@ -178,6 +232,8 @@
     chaves: chaves,
     capitulo: capitulo,
     versiculo: versiculo,
+    enriquecimento: enriquecimento,
+    camadas: function () { return Object.keys(CAMADAS); },
   };
   if (typeof module === "object" && module.exports) module.exports = raiz.Biblia;
 })(typeof window !== "undefined" ? window : globalThis);
