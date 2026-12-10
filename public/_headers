@@ -1,0 +1,7 @@
+# Qualquer site (Glossário, Poliglota, Leitor, Narração) pode ler a Bíblia central
+/*
+  Access-Control-Allow-Origin: *
+
+# O texto muda pouco: o navegador guarda por 1 dia
+/almeida/*
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,86 @@
+// Tabela dos 66 livros: a fonte única dos nomes.
+// Depois de mudar algo aqui, rode `node ferramentas/construir.mjs`.
+//
+// slug   = chave usada nos arquivos e no enriquecimento (a mesma do Glossário: "rm", "1sm", "job")
+// nome   = nome por extenso em português (o da planilha Biblioteca de Match: "Romanos")
+// abr    = abreviação de exibição ("Rm", "1 Sm")
+// usfm   = código padrão de 3 letras (o do JSON do Leitor: "ROM")
+// en     = nome em inglês (para a Poliglota / King James)
+// grupo  = classificação literária (a mesma do Glossário)
+// outros = outros jeitos de escrever que também devem ser aceitos
+
+export const LIVROS = [
+  // Antigo Testamento
+  ["gn", "Gênesis", "Gn", "GEN", "Genesis", "Pentateuco", ["Gên", "Gen"]],
+  ["ex", "Êxodo", "Êx", "EXO", "Exodus", "Pentateuco", ["Exo"]],
+  ["lv", "Levítico", "Lv", "LEV", "Leviticus", "Pentateuco", ["Lev"]],
+  ["nm", "Números", "Nm", "NUM", "Numbers", "Pentateuco", ["Núm"]],
+  ["dt", "Deuteronômio", "Dt", "DEU", "Deuteronomy", "Pentateuco", ["Deut", "Deuteronómio"]],
+  ["js", "Josué", "Js", "JOS", "Joshua", "Históricos", ["Jos"]],
+  ["jz", "Juízes", "Jz", "JDG", "Judges", "Históricos", ["Jui"]],
+  ["rt", "Rute", "Rt", "RUT", "Ruth", "Históricos", []],
+  ["1sm", "1 Samuel", "1 Sm", "1SA", "1 Samuel", "Históricos", ["1 Sam", "I Samuel"]],
+  ["2sm", "2 Samuel", "2 Sm", "2SA", "2 Samuel", "Históricos", ["2 Sam", "II Samuel"]],
+  ["1rs", "1 Reis", "1 Rs", "1KI", "1 Kings", "Históricos", ["I Reis"]],
+  ["2rs", "2 Reis", "2 Rs", "2KI", "2 Kings", "Históricos", ["II Reis"]],
+  ["1cr", "1 Crônicas", "1 Cr", "1CH", "1 Chronicles", "Históricos", ["I Crônicas", "1 Crónicas"]],
+  ["2cr", "2 Crônicas", "2 Cr", "2CH", "2 Chronicles", "Históricos", ["II Crônicas", "2 Crónicas"]],
+  ["ed", "Esdras", "Ed", "EZR", "Ezra", "Históricos", ["Esd"]],
+  ["ne", "Neemias", "Ne", "NEH", "Nehemiah", "Históricos", []],
+  ["et", "Ester", "Et", "EST", "Esther", "Históricos", ["Est"]],
+  ["job", "Jó", "Jó", "JOB", "Job", "Poéticos", []],
+  ["sl", "Salmos", "Sl", "PSA", "Psalms", "Poéticos", ["Salmo", "Sal", "Psalm"]],
+  ["pv", "Provérbios", "Pv", "PRO", "Proverbs", "Poéticos", ["Prov"]],
+  ["ec", "Eclesiastes", "Ec", "ECC", "Ecclesiastes", "Poéticos", ["Ecl"]],
+  ["ct", "Cantares", "Ct", "SNG", "Song of Solomon", "Poéticos", ["Cânticos", "Cântico dos Cânticos", "Cantares de Salomão", "Cant", "Song of Songs"]],
+  ["is", "Isaías", "Is", "ISA", "Isaiah", "Profetas Maiores", ["Isa"]],
+  ["jr", "Jeremias", "Jr", "JER", "Jeremiah", "Profetas Maiores", ["Jer"]],
+  ["lm", "Lamentações", "Lm", "LAM", "Lamentations", "Profetas Maiores", ["Lam", "Lamentações de Jeremias"]],
+  ["ez", "Ezequiel", "Ez", "EZK", "Ezekiel", "Profetas Maiores", ["Eze"]],
+  ["dn", "Daniel", "Dn", "DAN", "Daniel", "Profetas Maiores", []],
+  ["os", "Oséias", "Os", "HOS", "Hosea", "Profetas Menores", ["Oseias"]],
+  ["jl", "Joel", "Jl", "JOL", "Joel", "Profetas Menores", []],
+  ["am", "Amós", "Am", "AMO", "Amos", "Profetas Menores", []],
+  ["ob", "Obadias", "Ob", "OBA", "Obadiah", "Profetas Menores", ["Abd", "Abdias"]],
+  ["jn", "Jonas", "Jn", "JON", "Jonah", "Profetas Menores", []],
+  ["mq", "Miquéias", "Mq", "MIC", "Micah", "Profetas Menores", ["Miqueias"]],
+  ["na", "Naum", "Na", "NAM", "Nahum", "Profetas Menores", []],
+  ["hc", "Habacuque", "Hc", "HAB", "Habakkuk", "Profetas Menores", ["Hab"]],
+  ["sf", "Sofonias", "Sf", "ZEP", "Zephaniah", "Profetas Menores", ["Sof"]],
+  ["ag", "Ageu", "Ag", "HAG", "Haggai", "Profetas Menores", []],
+  ["zc", "Zacarias", "Zc", "ZEC", "Zechariah", "Profetas Menores", ["Zac"]],
+  ["ml", "Malaquias", "Ml", "MAL", "Malachi", "Profetas Menores", []],
+  // Novo Testamento
+  ["mt", "Mateus", "Mt", "MAT", "Matthew", "Evangelhos", ["Mat"]],
+  ["mc", "Marcos", "Mc", "MRK", "Mark", "Evangelhos", ["Mar", "Mr"]],
+  ["lc", "Lucas", "Lc", "LUK", "Luke", "Evangelhos", ["Luc"]],
+  ["jo", "João", "Jo", "JHN", "John", "Evangelhos", []],
+  ["at", "Atos", "At", "ACT", "Acts", "Histórico (NT)", ["Atos dos Apóstolos"]],
+  ["rm", "Romanos", "Rm", "ROM", "Romans", "Cartas Paulinas", ["Rom"]],
+  ["1co", "1 Coríntios", "1 Co", "1CO", "1 Corinthians", "Cartas Paulinas", ["1 Cor", "I Coríntios"]],
+  ["2co", "2 Coríntios", "2 Co", "2CO", "2 Corinthians", "Cartas Paulinas", ["2 Cor", "II Coríntios"]],
+  ["gl", "Gálatas", "Gl", "GAL", "Galatians", "Cartas Paulinas", ["Gál"]],
+  ["ef", "Efésios", "Ef", "EPH", "Ephesians", "Cartas Paulinas", ["Efe"]],
+  ["fp", "Filipenses", "Fp", "PHP", "Philippians", "Cartas Paulinas", ["Fil"]],
+  ["cl", "Colossenses", "Cl", "COL", "Colossians", "Cartas Paulinas", []],
+  ["1ts", "1 Tessalonicenses", "1 Ts", "1TH", "1 Thessalonians", "Cartas Paulinas", ["1 Tes", "I Tessalonicenses"]],
+  ["2ts", "2 Tessalonicenses", "2 Ts", "2TH", "2 Thessalonians", "Cartas Paulinas", ["2 Tes", "II Tessalonicenses"]],
+  ["1tm", "1 Timóteo", "1 Tm", "1TI", "1 Timothy", "Cartas Paulinas", ["1 Tim", "I Timóteo"]],
+  ["2tm", "2 Timóteo", "2 Tm", "2TI", "2 Timothy", "Cartas Paulinas", ["2 Tim", "II Timóteo"]],
+  ["tt", "Tito", "Tt", "TIT", "Titus", "Cartas Paulinas", []],
+  ["fm", "Filemom", "Fm", "PHM", "Philemon", "Cartas Paulinas", ["Filemon", "Flm"]],
+  ["hb", "Hebreus", "Hb", "HEB", "Hebrews", "Cartas Gerais", ["Heb"]],
+  ["tg", "Tiago", "Tg", "JAS", "James", "Cartas Gerais", []],
+  ["1pe", "1 Pedro", "1 Pe", "1PE", "1 Peter", "Cartas Gerais", ["1 Ped", "I Pedro"]],
+  ["2pe", "2 Pedro", "2 Pe", "2PE", "2 Peter", "Cartas Gerais", ["2 Ped", "II Pedro"]],
+  ["1jo", "1 João", "1 Jo", "1JN", "1 John", "Cartas Gerais", ["I João"]],
+  ["2jo", "2 João", "2 Jo", "2JN", "2 John", "Cartas Gerais", ["II João"]],
+  ["3jo", "3 João", "3 Jo", "3JN", "3 John", "Cartas Gerais", ["III João"]],
+  ["jd", "Judas", "Jd", "JUD", "Jude", "Cartas Gerais", []],
+  ["ap", "Apocalipse", "Ap", "REV", "Revelation", "Profético (NT)", ["Apoc", "Revelação"]],
+].map(([slug, nome, abr, usfm, en, grupo, outros], i) => ({
+  ordem: i + 1,
+  slug, nome, abr, usfm, en, grupo,
+  testamento: i < 39 ? "AT" : "NT",
+  outros,
+}));

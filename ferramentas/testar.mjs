@@ -1,0 +1,82 @@
+// Testes rápidos do biblia.js e dos arquivos gerados. Uso: node ferramentas/testar.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const B = createRequire(import.meta.url)(path.join(RAIZ, "public/biblia.js"));
+
+// fetch local: lê os arquivos de public/
+B.config({ base: "local:/" });
+globalThis.fetch = async (url) => {
+  const f = path.join(RAIZ, "public", url.replace(/^local:\//, ""));
+  if (!fs.existsSync(f)) return { ok: false, status: 404 };
+  return { ok: true, json: async () => JSON.parse(fs.readFileSync(f, "utf8")) };
+};
+
+let falhas = 0;
+const igual = (nome, obtido, esperado) => {
+  const a = JSON.stringify(obtido), b = JSON.stringify(esperado);
+  if (a !== b) { falhas++; console.log(`FALHOU ${nome}\n  obtido:   ${a}\n  esperado: ${b}`); }
+};
+
+// nomes de livro nos três formatos dos projetos
+for (const n of ["rm", "Rm", "Romanos", "ROM", "romanos", "Romans", "Rom."]) igual(`livro ${n}`, B.livro(n)?.slug, "rm");
+igual("Jó", B.livro("Jó")?.slug, "job");
+igual("Jo", B.livro("Jo")?.slug, "jo");
+igual("JOB", B.livro("JOB")?.slug, "job");
+igual("JHN", B.livro("JHN")?.slug, "jo");
+igual("Joao", B.livro("Joao")?.slug, "jo");
+igual("1 Samuel", B.livro("1 Samuel")?.slug, "1sm");
+igual("I Samuel", B.livro("I Samuel")?.slug, "1sm");
+igual("1ª Coríntios", B.livro("1ª Coríntios")?.slug, "1co");
+igual("1SA", B.livro("1SA")?.slug, "1sm");
+igual("Is", B.livro("Is")?.slug, "is");
+igual("Gênesis", B.livro("Gênesis")?.slug, "gn");
+igual("Genesis", B.livro("Genesis")?.slug, "gn");
+igual("Cântico dos Cânticos", B.livro("Cântico dos Cânticos")?.slug, "ct");
+igual("inexistente", B.livro("Xyz"), null);
+// todo nome da planilha (nome por extenso) e todo código USFM
+for (const l of B.livros()) {
+  igual(`nome ${l.nome}`, B.livro(l.nome)?.slug, l.slug);
+  igual(`usfm ${l.usfm}`, B.livro(l.usfm)?.slug, l.slug);
+  igual(`abr ${l.abr}`, B.livro(l.abr)?.slug, l.slug);
+}
+
+// referências
+igual("Rm 8.28", B.lerRef("Rm 8.28"), { livro: "rm", cap: 8, vs: [28] });
+igual("Rm 8:28", B.lerRef("Rm 8:28"), { livro: "rm", cap: 8, vs: [28] });
+igual("sl91:1-3", B.lerRef("sl91:1-3"), { livro: "sl", cap: 91, vs: [1, 2, 3] });
+igual("2 Co 1.8,9", B.lerRef("2 Co 1.8,9"), { livro: "2co", cap: 1, vs: [8, 9] });
+igual("Fp 4.6-7", B.lerRef("Fp 4.6-7"), { livro: "fp", cap: 4, vs: [6, 7] });
+igual("Romanos 8", B.lerRef("Romanos 8"), { livro: "rm", cap: 8, vs: null });
+igual("ROM 8.28", B.lerRef("ROM 8.28"), { livro: "rm", cap: 8, vs: [28] });
+igual("Jó 1.1", B.lerRef("Jó 1.1"), { livro: "job", cap: 1, vs: [1] });
+igual("Jo 3.16", B.lerRef("Jo 3.16"), { livro: "jo", cap: 3, vs: [16] });
+igual("capítulo inexistente", B.lerRef("Rm 17.1"), null);
+igual("versículo inexistente", B.lerRef("Rm 8.99"), null);
+igual("rótulo", B.rotulo("rm 8.28-30"), "Romanos 8.28-30");
+igual("abreviado", B.abreviado("Romanos 8.28,30"), "Rm 8.28,30");
+igual("chave", B.chave("Romanos 8.28"), "rm 8.28");
+igual("chaves", B.chaves("Rm 8.28-30"), ["rm 8.28", "rm 8.29", "rm 8.30"]);
+
+// texto
+const r = await B.versiculo("Rm 8.28");
+igual("texto Rm 8.28", r.texto, "E sabemos que todas as coisas concorrem para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.");
+const s = await B.versiculo("Sl 23.1-3");
+igual("Sl 23.1-3 qtd", s.versiculos.length, 3);
+const c = await B.capitulo("Ap", 22);
+igual("Ap 22 qtd", c.versiculos.length, 21);
+let erro = null; try { await B.versiculo("Xyz 1.1"); } catch (e) { erro = e.message; }
+igual("erro", erro, "Referência não encontrada: Xyz 1.1");
+
+// todos os capítulos existem e batem com a tabela
+for (const l of B.livros()) l.versiculos.forEach((n, i) => {
+  const f = path.join(RAIZ, "public/almeida", l.slug, `${i + 1}.json`);
+  const d = JSON.parse(fs.readFileSync(f, "utf8"));
+  if (d.versiculos.length !== n) { falhas++; console.log(`FALHOU ${l.slug} ${i + 1}`); }
+});
+
+console.log(falhas ? `${falhas} falha(s)` : "Todos os testes passaram.");
+process.exit(falhas ? 1 : 0);

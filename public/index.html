@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diretório-Biblia · Bíblia central</title>
+<style>
+  :root { --tinta:#2b2118; --suave:#7a6a58; --papel:#fbf8f2; --linha:#e6dccb; --destaque:#8a4b1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 Georgia, "Times New Roman", serif; color:var(--tinta); background:var(--papel); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; border-bottom: 1px solid var(--linha); padding-bottom: 6px; }
+  p.sub { margin: 0 0 24px; color: var(--suave); }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input, select, button { font: inherit; font-family: system-ui, sans-serif; font-size: 15px; padding: 8px 10px; border:1px solid var(--linha); border-radius:6px; background:#fff; color:var(--tinta); }
+  input[type=text] { flex: 1 1 220px; }
+  button { background: var(--destaque); color:#fff; border-color: var(--destaque); cursor:pointer; }
+  .exemplos { font-family: system-ui, sans-serif; font-size: 13px; color: var(--suave); margin-top: 8px; }
+  .exemplos a { color: var(--destaque); margin-right: 10px; cursor: pointer; text-decoration: underline; }
+  .resultado { margin-top: 18px; padding: 16px 18px; background:#fff; border:1px solid var(--linha); border-radius:8px; min-height: 56px; }
+  .resultado .ref { font-family: system-ui, sans-serif; font-weight: 600; color: var(--destaque); margin-bottom: 6px; }
+  .resultado .meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--suave); margin-top: 10px; }
+  .erro { color: #a3271c; font-family: system-ui, sans-serif; }
+  sup { color: var(--suave); font-family: system-ui, sans-serif; font-size: 11px; margin-right: 2px; }
+  .leitor p { margin: 0 0 6px; }
+  pre { background:#2b2118; color:#f3eadb; padding: 14px 16px; border-radius: 8px; overflow:auto; font-size: 13px; line-height: 1.5; }
+  table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 13px; }
+  td, th { text-align:left; border-bottom: 1px solid var(--linha); padding: 4px 6px; }
+  th { color: var(--suave); font-weight: 600; }
+  .tabela { max-height: 320px; overflow: auto; background:#fff; border:1px solid var(--linha); border-radius:8px; }
+  footer { margin-top: 40px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bíblia central</h1>
+  <p class="sub">A Bíblia do Diretório-Biblia. Os outros sites leem o texto daqui. Esta página serve para testar.</p>
+
+  <h2>Buscar uma referência</h2>
+  <form id="f-ref">
+    <input type="text" id="ref" value="Rm 8.28" placeholder="Ex.: Rm 8.28, Romanos 8, ROM 8.28-30, sl91:1-3" aria-label="Referência">
+    <button>Buscar</button>
+  </form>
+  <div class="exemplos">Exemplos:
+    <a>Rm 8.28</a><a>Romanos 8.28-30</a><a>ROM 8.31</a><a>sl91:1-3</a><a>Jó 19.25</a><a>Jo 3.16</a><a>1 Co 13</a><a>I Pedro 5.7</a>
+  </div>
+  <div class="resultado" id="r-ref"></div>
+
+  <h2>Ler um capítulo</h2>
+  <form id="f-cap">
+    <select id="livro" aria-label="Livro"></select>
+    <select id="cap" aria-label="Capítulo"></select>
+    <button>Abrir</button>
+  </form>
+  <div class="resultado leitor" id="r-cap"></div>
+
+  <h2>Como usar em outro site</h2>
+<pre id="codigo">&lt;script src="<span class="base"></span>biblia.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Biblia.versiculo("Rm 8.28").then(function (r) {
+    console.log(r.rotulo, r.texto);   // "Romanos 8.28", "E sabemos que..."
+  });
+  Biblia.lerRef("Romanos 8.28");      // { livro: "rm", cap: 8, vs: [28] }
+  Biblia.livro("ROM").nome;           // "Romanos"
+  Biblia.chave("ROM 8.28");           // "rm 8.28"
+&lt;/script&gt;</pre>
+  <p>Também dá para baixar o JSON direto: <code><span class="base"></span>almeida/rm/8.json</code> e a tabela de livros em <code><span class="base"></span>dados/livros.json</code>.</p>
+
+  <h2>Tabela de livros</h2>
+  <div class="tabela"><table id="t-livros"><thead><tr><th>#</th><th>chave</th><th>nome</th><th>abr.</th><th>USFM</th><th>caps.</th><th>grupo</th></tr></thead><tbody></tbody></table></div>
+
+  <footer>Texto: Almeida (João Ferreira de Almeida), domínio público, via seven1m/open-bibles. <span id="versao"></span></footer>
+</main>
+
+<script src="biblia.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  var base = Biblia.config().base || (location.origin + "/");
+  Array.prototype.forEach.call(document.querySelectorAll(".base"), function (e) { e.textContent = base; });
+  $("versao").textContent = "biblia.js " + Biblia.versao;
+
+  function buscar() {
+    var t = $("ref").value, out = $("r-ref");
+    out.innerHTML = "Carregando…";
+    Biblia.versiculo(t).then(function (r) {
+      out.innerHTML = '<div class="ref">' + esc(r.rotulo) + '</div>' +
+        r.versiculos.map(function (v) { return "<sup>" + v.v + "</sup>" + esc(v.texto); }).join(" ") +
+        '<div class="meta">chave: ' + esc(r.chave) + " · lerRef: " + esc(JSON.stringify(Biblia.lerRef(t))) + "</div>";
+    }).catch(function (e) { out.innerHTML = '<span class="erro">' + esc(e.message) + "</span>"; });
+  }
+  $("f-ref").addEventListener("submit", function (e) { e.preventDefault(); buscar(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".exemplos a"), function (a) {
+    a.addEventListener("click", function () { $("ref").value = a.textContent; buscar(); });
+  });
+
+  var livros = Biblia.livros();
+  $("livro").innerHTML = livros.map(function (l) { return '<option value="' + l.slug + '">' + esc(l.nome) + "</option>"; }).join("");
+  function caps() {
+    var l = Biblia.livro($("livro").value), o = "";
+    for (var i = 1; i <= l.capitulos; i++) o += "<option>" + i + "</option>";
+    $("cap").innerHTML = o;
+  }
+  $("livro").addEventListener("change", caps);
+  $("livro").value = "sl"; caps(); $("cap").value = "23";
+  function abrir() {
+    var out = $("r-cap");
+    out.innerHTML = "Carregando…";
+    Biblia.capitulo($("livro").value, +$("cap").value).then(function (c) {
+      out.innerHTML = '<div class="ref">' + esc(c.nome + " " + c.cap) + "</div>" +
+        c.versiculos.map(function (t, i) { return "<p><sup>" + (i + 1) + "</sup>" + esc(t) + "</p>"; }).join("");
+    }).catch(function (e) { out.innerHTML = '<span class="erro">' + esc(e.message) + "</span>"; });
+  }
+  $("f-cap").addEventListener("submit", function (e) { e.preventDefault(); abrir(); });
+
+  $("t-livros").querySelector("tbody").innerHTML = livros.map(function (l) {
+    return "<tr><td>" + l.ordem + "</td><td>" + l.slug + "</td><td>" + esc(l.nome) + "</td><td>" + esc(l.abr) + "</td><td>" + l.usfm + "</td><td>" + l.capitulos + "</td><td>" + esc(l.grupo) + "</td></tr>";
+  }).join("");
+
+  buscar(); abrir();
+})();
+</script>
+</body>
+</html>
