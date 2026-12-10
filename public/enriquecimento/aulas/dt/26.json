@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-26-aula",
+  "id": "dt-26-curso-biblico-padre-juarez",
   "chave": "dt 26",
   "livro": "dt",
   "cap": 26,
@@ -17,8 +17,8 @@
   ],
   "titulo": "Confissões de fé; primícia; dízimos",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "",
   "fonte": "manual",
   "legendas": [],

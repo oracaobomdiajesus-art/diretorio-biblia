@@ -1,4 +1,6 @@
 CAPÍTULO: Deuteronômio 33
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 LEGENDAS
 • #LinhaDoTempo: Sequência cronológica de eventos.
@@ -31,6 +33,8 @@ SERMÃO PASTORAL
 
 
 CAPÍTULO: Deuteronômio 32
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 LEGENDAS
 • #LinhaDoTempo: Sequência cronológica de eventos.
@@ -116,6 +120,8 @@ SERMÃO PASTORAL
 
 
 CAPÍTULO: Deuteronômio 31
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 LEGENDAS
 • #LinhaDoTempo: Sequência cronológica de eventos.
@@ -155,6 +161,8 @@ RASCUNHO
 CAPÍTULO: Deuteronômio 30
 TÍTULO: Bênçãos e maldições, a vida e a morte
 DATA: 2026-11-18
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 LEGENDAS
 • #LinhaDoTempo: Sequência cronológica de eventos.
@@ -205,6 +213,8 @@ RASCUNHO
 
 CAPÍTULO: Deuteronômio 29
 TÍTULO: A renovação da Aliança e a responsabilidade humana
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 TÓPICOS GERAIS
 • "Renovação da Aliança" (0:11-0:35)
@@ -227,6 +237,8 @@ SERMÃO PASTORAL
 
 CAPÍTULO: Deuteronômio 28
 TÍTULO: Bênçãos e maldições
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 SEÇÃO: #costumes dos judeus
 • #crenca dos judeus: #felicidade família, casa e vinha são três elementos que representam a felicidade.
@@ -249,10 +261,14 @@ Em síntese, a trajetória da salvação revela a transição de alianças locai
 
 CAPÍTULO: Deuteronômio 27
 TÍTULO: Prescrições para a entrada; as doze maldições; Montes
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 
 CAPÍTULO: Deuteronômio 26
 TÍTULO: Confissões de fé; primícia; dízimos
+CURSO: Curso Bíblico Padre Juarez
+PROFESSOR: Padre Juarez
 
 PALAVRAS
 • Arameu: descendente de Abraão (Abraão nasceu em Arã)

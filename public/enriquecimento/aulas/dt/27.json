@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-27-aula",
+  "id": "dt-27-curso-biblico-padre-juarez",
   "chave": "dt 27",
   "livro": "dt",
   "cap": 27,
@@ -17,8 +17,8 @@
   ],
   "titulo": "Prescrições para a entrada; as doze maldições; Montes",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "",
   "fonte": "manual",
   "legendas": [],

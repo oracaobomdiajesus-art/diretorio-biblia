@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-31-aula",
+  "id": "dt-31-curso-biblico-padre-juarez",
   "chave": "dt 31",
   "livro": "dt",
   "cap": 31,
@@ -17,8 +17,8 @@
   ],
   "titulo": "Deuteronômio 31",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "",
   "fonte": "manual",
   "legendas": [

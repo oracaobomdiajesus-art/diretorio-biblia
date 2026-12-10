@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-29-aula",
+  "id": "dt-29-curso-biblico-padre-juarez",
   "chave": "dt 29",
   "livro": "dt",
   "cap": 29,
@@ -17,8 +17,8 @@
   ],
   "titulo": "A renovação da Aliança e a responsabilidade humana",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "",
   "fonte": "manual",
   "legendas": [],

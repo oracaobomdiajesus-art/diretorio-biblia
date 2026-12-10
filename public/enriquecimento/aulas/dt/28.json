@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-28-aula",
+  "id": "dt-28-curso-biblico-padre-juarez",
   "chave": "dt 28",
   "livro": "dt",
   "cap": 28,
@@ -17,8 +17,8 @@
   ],
   "titulo": "Bênçãos e maldições",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "",
   "fonte": "manual",
   "legendas": [],

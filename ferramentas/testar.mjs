@@ -86,7 +86,7 @@ igual("filmes Gn 7", e5.filmes.length > 0, true);
 // aulas em vídeo
 const A = createRequire(import.meta.url)(path.join(RAIZ, "public/aulas.js"));
 const e6 = await B.enriquecimento("Dt 30.19", ["aulas"]);
-igual("aula de Dt 30 aparece em Dt 30.19", e6.aulas.map((a) => a.id), ["dt-30-aula"]);
+igual("aula de Dt 30 aparece em Dt 30.19", e6.aulas.map((a) => a.id), ["dt-30-curso-biblico-padre-juarez"]);
 const e7 = await B.enriquecimento("Gn 1.1", ["aulas"]);
 igual("capítulo sem aulas volta vazio", e7.aulas, []);
 igual("tempos", A.tempos('"x" (0:41-1:00; 12:06) e (“y”) (1:02:03)'), ["0:41-1:00", "12:06", "1:02:03"]);

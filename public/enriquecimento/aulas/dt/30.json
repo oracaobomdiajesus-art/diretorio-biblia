@@ -1,7 +1,7 @@
 [
  {
   "formato": "aula-1",
-  "id": "dt-30-aula",
+  "id": "dt-30-curso-biblico-padre-juarez",
   "chave": "dt 30",
   "livro": "dt",
   "cap": 30,
@@ -17,8 +17,8 @@
   ],
   "titulo": "Bênçãos e maldições, a vida e a morte",
   "video": "",
-  "curso": "",
-  "professor": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
   "data": "2026-11-18",
   "fonte": "manual",
   "legendas": [

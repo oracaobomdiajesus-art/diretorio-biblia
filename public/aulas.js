@@ -257,7 +257,7 @@
       x.intervalos = [[x.livro, x.cap, null, x.cap, null]];
     }
     if (!x.titulo) x.titulo = x.ref;
-    x.id = [x.livro || "sem-livro", x.cap || 0, idVideo(x.video) || slug(x.curso) || "aula"].join("-");
+    x.id = [x.livro || "sem-livro", x.cap || 0, slug(x.curso) || idVideo(x.video) || "aula"].join("-");
     x.tags = x.tags.filter(function (t, i, l) { return l.indexOf(t) === i; });
     return x;
   }
