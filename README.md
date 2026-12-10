@@ -104,6 +104,11 @@ Cada aula vira um JSON com `id`, `chave` (`"dt 30"`), `intervalos`, `titulo`, `v
 `legendas`, `tags`, `topicos`, `linhaDoTempo`, `palavras`, `conexoes`, `duvidas`, `secoes`, `sermao`, `rascunho` e `avisos`.
 Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00"]`).
 
+**Referência bíblica em toda nota.** Regra da Alana: além do minuto, toda nota leva a referência do versículo ou trecho,
+conferida no texto da Bíblia (a página avisa "Sem referência bíblica"). A aula inteira fica ligada ao capítulo; cada nota, ao versículo
+ou trecho mais preciso (na dúvida, o trecho); só a nota que explica o episódio inteiro ganha também título ou evento.
+Atenção: as referências seguem a numeração da Almeida. Em Bíblias católicas, Dt 28.69 é o Dt 29.1 da Almeida, e Dt 29.1-28 é o Dt 29.2-29.
+
 **Ligações.** No fim de qualquer item, colchetes ligam a nota a uma parte da Bíblia:
 `[Dt 30.19]` (versículo), `[Dt 30.15-20]` (trecho), `[Dt 30]` (capítulo), `[título: A vida ou a morte]`, `[evento: Voltar ao Senhor]`,
 ou vários juntos: `[Dt 30.19; título: A vida ou a morte]`. Títulos e eventos usam o nome exato do Glossário.

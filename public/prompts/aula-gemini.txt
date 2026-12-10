@@ -6,7 +6,7 @@ REGRAS (obrigatórias)
 3) Antes das aspas você pode pôr um rótulo curto de até 6 palavras, seguido de dois-pontos. Exemplo: • Transição de liderança: "Josué vos conduzirá" (3:13-3:17).
 4) Responda em texto simples, sem negrito, sem tabelas e sem markdown. Use exatamente os títulos abaixo, em maiúsculas, cada um sozinho na linha.
 5) Se uma seção não tiver nada no vídeo, deixe a seção fora. Não invente.
-6) No fim de cada item, se o professor disser de qual versículo está falando, ponha entre colchetes: [Dt 30.19] para um versículo, [Dt 30.15-20] para um trecho. Na dúvida, não ponha.
+6) Todo item leva no fim, entre colchetes, a referência bíblica do versículo ou trecho de que ele fala, conferida na Bíblia: [Dt 30.19] para um versículo, [Dt 30.15-20] para um trecho. Na dúvida, use o trecho.
 
 FORMATO
 CAPÍTULO: <Livro> <capítulo>   (ex.: Deuteronômio 30)
@@ -24,20 +24,20 @@ TÓPICOS GERAIS
 • Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss). [Dt 30.19]
 
 LINHA DO TEMPO
-1) "trecho dito no vídeo" (m:ss-m:ss);
-2) "trecho dito no vídeo" (m:ss-m:ss).
+1) "trecho dito no vídeo" (m:ss-m:ss); [Dt 29.1]
+2) "trecho dito no vídeo" (m:ss-m:ss). [Dt 30.1-5]
 
 PALAVRAS
-• Termo: "definição dita no vídeo" (m:ss-m:ss).
+• Termo: "definição dita no vídeo" (m:ss-m:ss). [Dt 30.6]
 
 CONEXÕES
 • Dt 32.35 → Rm 12.19: "trecho em que o professor liga as passagens" (m:ss-m:ss).
 
 DÚVIDAS
 • Pergunta: uma pergunta que a aula responde
-Resposta: "trecho dito no vídeo" (m:ss-m:ss).
+Resposta: "trecho dito no vídeo" (m:ss-m:ss). [Dt 32.51-52]
 
 SERMÃO PASTORAL
-"a exortação final do professor, com as palavras dele" (m:ss-m:ss).
+"a exortação final do professor, com as palavras dele" (m:ss-m:ss). [Dt 30.19]
 
 Comece agora pelo capítulo [ESCREVA AQUI O CAPÍTULO, ex.: Deuteronômio 30].

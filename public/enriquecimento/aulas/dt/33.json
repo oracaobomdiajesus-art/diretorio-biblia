@@ -50,46 +50,170 @@
     "texto": "“Moisés antes de morrer abençoou as doze tribos de Israel” (0:28-0:31).",
     "tempos": [
      "0:28-0:31"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.1"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       1,
+       33,
+       1
+      ]
+     ],
+     "titulos": [
+      "A bênção de Moisés"
+     ],
+     "eventos": [
+      "Bênçãos para Cada Tribo"
+     ]
+    }
    },
    {
     "texto": "“Jesurum é um apelido que se dá a Israel um apelido carinhoso derivado da palavra yashar que significa direito” (13:15-13:29).",
     "tempos": [
      "13:15-13:29"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.5",
+      "dt 33.26"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       5,
+       33,
+       5
+      ],
+      [
+       "dt",
+       33,
+       26,
+       33,
+       26
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“O rei que está falando aqui não é esses reis humanos o rei que está falando aqui é o próprio senhor” (14:05-14:10).",
     "tempos": [
      "14:05-14:10"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.5"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       5,
+       33,
+       5
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“Os levitas são responsáveis pelo culto pelos sacrifícios pelos holocaustos são os responsáveis por apresentar a Deus todas as oferendas e toda a oração” (14:47-14:58).",
     "tempos": [
      "14:47-14:58"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.8-11"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       8,
+       33,
+       11
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“A tribo de José” engloba “Efraim e Manassés” que “compõem a casa de José” (7:25-7:36, 19:21-19:35).",
     "tempos": [
      "7:25-7:36",
      "19:21-19:35"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.13-17"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       13,
+       33,
+       17
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“Zabulon e Issacar estão perto do mar” e “eles tiraram muito proveito do comércio marítimo” e “dominavam a fabricação do vidro” (“tesouros ocultos na areia”) (7:42-8:00, 22:31-24:04).",
     "tempos": [
      "7:42-8:00",
      "22:31-24:04"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.18-19"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       18,
+       33,
+       19
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“Aser” e o azeite na Bíblia significa abundância (8:53-9:01, 24:43-25:03).",
     "tempos": [
      "8:53-9:01",
      "24:43-25:03"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.24"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       24,
+       33,
+       24
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "linhaDoTempo": [
@@ -97,19 +221,67 @@
     "texto": "“Estamos na planície de Moabe estamos pertinho do rio Jordão estamos próximos a entrar na Terra Prometida” (1:08-1:18);",
     "tempos": [
      "1:08-1:18"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.1"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       1,
+       33,
+       1
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“Moisés antes de morrer abençoou as doze tribos de Israel” (0:28-0:31);",
     "tempos": [
      "0:28-0:31"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33.1"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       1,
+       33,
+       1
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "“Moisés vai morrer não vai entrar e nós vamos continuar com Josué” (1:18-1:24).",
     "tempos": [
      "1:18-1:24"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 34.5-9"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       34,
+       5,
+       34,
+       9
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "palavras": [],
@@ -121,7 +293,23 @@
     "texto": "“Deus não amaldiçoa aquilo que não deu certo na nossa vida por frutos das nossas escolhas mas Deus abençoa porque Deus é só amor é só generosidade e ele se transborda em generosidade por nós” (25:24-25:47).",
     "tempos": [
      "25:24-25:47"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 33"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       33,
+       null,
+       33,
+       null
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "",

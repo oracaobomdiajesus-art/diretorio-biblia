@@ -56,27 +56,103 @@
     "tempos": [
      "0:53-3:04",
      "3:13-3:17"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.1-8"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       1,
+       31,
+       8
+      ]
+     ],
+     "titulos": [
+      "As Últimas Disposições Josué, sucessor de Moisés"
+     ],
+     "eventos": []
+    }
    },
    {
     "texto": "A leitura solene da Lei: \"ao fim de cada sete anos, no ano da remissão, por ocasião da festa das tendas, dos tabernáculos, quando todo Israel vierem apresentar-se diante do Senhor vosso Deus\" (4:35-4:47), \"tu farás a leitura dessa lei a todo o povo israelita\" (4:53-4:57).",
     "tempos": [
      "4:35-4:47",
      "4:53-4:57"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.10-13"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       10,
+       31,
+       13
+      ]
+     ],
+     "titulos": [
+      "A lei deve ser lida ao povo de sete em sete anos"
+     ],
+     "eventos": []
+    }
    },
    {
     "texto": "O Testamento de Moisés: \"Moisés escreveu essa lei e deu aos sacerdotes filhos de Levi que levavam a Arca da Aliança do Senhor\" (4:23-4:29), \"tomar este livro da lei e colocá-lo ao lado da Arca da Aliança do Senhor vosso Deus para aí servir de testemunho\" (8:10-8:17).",
     "tempos": [
      "4:23-4:29",
      "8:10-8:17"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.9",
+      "dt 31.24-26"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       9,
+       31,
+       9
+      ],
+      [
+       "dt",
+       31,
+       24,
+       31,
+       26
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "O Cântico de Moisés: \"escrevei esse cântico, ensinai os israelitas e ponde-o nos seus lábios para que me sirva de testemunho contra eles\" (6:49-6:54).",
     "tempos": [
      "6:49-6:54"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.19-22"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       19,
+       31,
+       22
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "linhaDoTempo": [
@@ -84,25 +160,105 @@
     "texto": "Discurso de despedida de Moisés ao povo (2:48);",
     "tempos": [
      "2:48"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.1-6"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       1,
+       31,
+       6
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Investidura oficial de Josué como sucessor (3:48);",
     "tempos": [
      "3:48"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.7-8",
+      "dt 31.14-15",
+      "dt 31.23"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       7,
+       31,
+       8
+      ],
+      [
+       "dt",
+       31,
+       14,
+       31,
+       15
+      ],
+      [
+       "dt",
+       31,
+       23,
+       31,
+       23
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Entrega do Livro da Lei aos sacerdotes levitas (4:23);",
     "tempos": [
      "4:23"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.9"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       9,
+       31,
+       9
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Redação e ensino do cântico (7:41).",
     "tempos": [
      "7:41"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.19-22"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       19,
+       31,
+       22
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "palavras": [],
@@ -114,7 +270,31 @@
     "texto": "\"Nada vos atemorize e não os temais, porque o Senhor vosso Deus que marcha à vossa frente, ele não vos deixará nem vos abandonar\" (18:14-18:31).",
     "tempos": [
      "18:14-18:31"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 31.6",
+      "dt 31.8"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       31,
+       6,
+       31,
+       6
+      ],
+      [
+       "dt",
+       31,
+       8,
+       31,
+       8
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "0) costume judeu: comemorar o dia do perdão de 7 em 7 anos junto com as festas da tendas e dos tabernáculos e fazer a liturgia da lei.\n1) etapas liturgia da lei: oferta de sacrifício, leitura da lei, leitura das bençãos\n2) etapas cântico de Moisés:#?",

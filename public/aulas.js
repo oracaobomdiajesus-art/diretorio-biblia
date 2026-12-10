@@ -314,6 +314,12 @@
         else if (!/["“”]/.test(it.texto)) o.push(p[1] + " sem aspas (só pode trecho dito no vídeo): " + resumo(it.texto));
       });
     });
+    // regra: toda nota leva a referência bíblica (conferida no texto), além do minuto
+    var semRef = 0;
+    function exigir(it) { if (!it.liga || !it.liga.refs.length) { semRef++; o.push("Sem referência bíblica: " + resumo(it.texto || it.pergunta || it.definicao || "")); } }
+    x.topicos.concat(x.linhaDoTempo, x.palavras, x.duvidas, x.sermao).forEach(exigir);
+    x.secoes.forEach(function (s) { s.itens.forEach(exigir); });
+    x.conexoes.forEach(function (c) { if (!c.refs.length && !(c.liga && c.liga.refs.length)) { semRef++; o.push("Sem referência bíblica: " + resumo(c.nota)); } });
     return o;
   }
   function resumo(t) { t = String(t).replace(/\s+/g, " "); return t.length > 70 ? t.slice(0, 67) + "…" : t; }

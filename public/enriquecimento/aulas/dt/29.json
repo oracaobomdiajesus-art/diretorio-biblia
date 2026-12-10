@@ -28,13 +28,55 @@
     "texto": "\"Renovação da Aliança\" (0:11-0:35)",
     "tempos": [
      "0:11-0:35"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 29.1",
+      "dt 29.9-15"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       29,
+       1,
+       29,
+       1
+      ],
+      [
+       "dt",
+       29,
+       9,
+       29,
+       15
+      ]
+     ],
+     "titulos": [],
+     "eventos": [
+      "Voltar ao Senhor"
+     ]
+    }
    },
    {
     "texto": "\"O que está oculto pertence ao Senhor nosso Deus; o que foi revelado é para nós\" (16:05-17:48)",
     "tempos": [
      "16:05-17:48"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 29.29"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       29,
+       29,
+       29,
+       29
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "linhaDoTempo": [],
@@ -45,7 +87,31 @@
     "tempos": [
      "0:29-0:35",
      "0:20-0:27"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 29.1",
+      "dt 29.12-15"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       29,
+       1,
+       29,
+       1
+      ],
+      [
+       "dt",
+       29,
+       12,
+       29,
+       15
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "conexoes": [],
@@ -64,13 +130,45 @@
       "texto": "Aliança do Sinai: \"Aliança que tinha sido feita com ele no Sinai\" (1:13-1:16).",
       "tempos": [
        "1:13-1:16"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.1"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         1,
+         29,
+         1
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Aliança de Moabe: \"Renovação da Aliança\" proposta \"na planície de Moabe\" (0:11-0:23).",
       "tempos": [
        "0:11-0:23"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.1"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         1,
+         29,
+         1
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    },
@@ -87,13 +185,45 @@
       "texto": "\"Não se trata de somente fazer ver, fazer ouvir\", mas \"mudar o coração\" (11:05-11:44).",
       "tempos": [
        "11:05-11:44"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.2-4"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         2,
+         29,
+         4
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "\"Reconhecer tudo que Deus fez\", \"obedecer a Deus\" e \"mudar o coração\" (12:05-12:34).",
       "tempos": [
        "12:05-12:34"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.2-9"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         2,
+         29,
+         9
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    }
@@ -105,7 +235,23 @@
      "16:05-16:22",
      "17:52-18:28",
      "17:52-18:08"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 29.29"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       29,
+       29,
+       29,
+       29
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "",

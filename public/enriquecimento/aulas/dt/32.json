@@ -51,7 +51,25 @@
     "tempos": [
      "0:56-1:06",
      "13:06-13:21"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.1-43"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       1,
+       32,
+       43
+      ]
+     ],
+     "titulos": [],
+     "eventos": [
+      "O Hino de Moisés"
+     ]
+    }
    },
    {
     "texto": "Deus como \"Rochedo\" (4:27, 14:52), significado de abrigo seguro e fundamento sólido (15:52-17:02).",
@@ -59,46 +77,182 @@
      "4:27",
      "14:52",
      "15:52-17:02"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.4",
+      "dt 32.15-18",
+      "dt 32.30-31"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       4,
+       32,
+       4
+      ],
+      [
+       "dt",
+       32,
+       15,
+       32,
+       18
+      ],
+      [
+       "dt",
+       32,
+       30,
+       32,
+       31
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "\"Jesurum\" como apelido para Israel (18:21-18:24).",
     "tempos": [
      "18:21-18:24"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.15"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       15,
+       32,
+       15
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "A vingança pertence a Deus (9:36-9:42, 20:12-20:52).",
     "tempos": [
      "9:36-9:42",
      "20:12-20:52"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.35",
+      "dt 32.41-43"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       35,
+       32,
+       35
+      ],
+      [
+       "dt",
+       32,
+       41,
+       32,
+       43
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Significado do nome de Josué: \"o senhor que salva\" (23:32-23:46).",
     "tempos": [
      "23:32-23:46"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.44"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       44,
+       32,
+       44
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "O pecado de Moisés: duvidar que Deus pudesse agir soberanamente e não permitir a manifestação da santidade de Deus (25:09-25:40).",
     "tempos": [
      "25:09-25:40"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.51"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       51,
+       32,
+       51
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Apelido de Israel (Jesurum): \"Jesurum é um apelido que se dá para Israel\" (17:37-17:46). \"É um diminutivo de yashar\", que \"significa direito\" (18:28-18:42).",
     "tempos": [
      "17:37-17:46",
      "18:28-18:42"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.15"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       15,
+       32,
+       15
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Significado do nome de Josué (Yeshua): \"Moisés muda o nome dele para Yeshua\" (23:18-23:22). \"Yeshua significa é o senhor que salva\" (23:32-23:37).",
     "tempos": [
      "23:18-23:22",
      "23:32-23:37"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.44"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       44,
+       32,
+       44
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "linhaDoTempo": [
@@ -106,19 +260,77 @@
     "texto": "Moisés profere o Cântico aos ouvidos do povo (11:22-11:35);",
     "tempos": [
      "11:22-11:35"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.44"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       44,
+       32,
+       44
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Moisés sobe o monte Nebo para contemplar a terra de Canaã (12:08-12:22);",
     "tempos": [
      "12:08-12:22"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.48-49"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       48,
+       32,
+       49
+      ]
+     ],
+     "titulos": [
+      "O Último Dia da Vida de Moisés Moisés vê do monte Nebo a terra de Canaã"
+     ],
+     "eventos": []
+    }
    },
    {
     "texto": "Moisés morre sobre o monte Nebo (12:24-12:31).",
     "tempos": [
      "12:24-12:31"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.50",
+      "dt 34.5"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       50,
+       32,
+       50
+      ],
+      [
+       "dt",
+       34,
+       5,
+       34,
+       5
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "palavras": [],
@@ -143,7 +355,23 @@
    {
     "pergunta": "Qual o pecado de Moisés que o impediu de entrar na terra prometida?",
     "resposta": "Moisés cometeu dois pecados: 1) duvidou do poder de Deus 2) impediu a manifestação da santidade e ou poder de Deus (ambos ocorreram naquele dia que Moisés feriu a pedra da qual sairia água)",
-    "tempos": []
+    "tempos": [],
+    "liga": {
+     "refs": [
+      "dt 32.51-52"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       51,
+       32,
+       52
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "secoes": [
@@ -161,25 +389,89 @@
       "texto": "Chamado e exaltação a Deus:\nComeça convocando o céu e a terra para proclamar a justiça de Deus e apresentá-lo como o Rochedo (3:55-4:51).",
       "tempos": [
        "3:55-4:51"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.1-4"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         1,
+         32,
+         4
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Memória e cuidado no deserto:\nAponta a queda da geração atual, convida a olhar para o passado e destaca como o Senhor amparou e guiou o povo no deserto (4:51-6:34).",
       "tempos": [
        "4:51-6:34"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.5-14"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         5,
+         32,
+         14
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Ingratidão, juízo e livramento:\nMostra a rebeldia e a idolatria após as bênçãos, a ira divina contida pela honra do nome de Deus, sua soberania e a promessa de justiça e louvor final (6:34-11:21).",
       "tempos": [
        "6:34-11:21"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.15-43"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         15,
+         32,
+         43
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Encerramento e monte Nebo: Moisés conclui o cântico com Josué, reforça a obediência à lei e recebe o anúncio de que avistará a terra do monte Nebo sem entrar nela (11:22-12:55).",
       "tempos": [
        "11:22-12:55"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.44-52"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         44,
+         32,
+         52
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    },
@@ -200,7 +492,23 @@
        "4:03-4:07",
        "4:34-4:37",
        "4:40-4:51"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.1-4"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         1,
+         32,
+         4
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Infidelidade e memória do passado (4:51-5:32)\nPecaram contra ele já não são seus filhos mas raça degenerada geração perversa depravada (4:51-5:00)\nLembra-te dos dias antigos consideram os anos das Gerações passadas (5:12-5:16)\nQuando o altíssimo dividiu os povos de espera e dispersar os filhos dos homens fixam limites aos povos segundo o número dos filhos de Deus (5:23-5:32)",
@@ -209,7 +517,23 @@
        "4:51-5:00",
        "5:12-5:16",
        "5:23-5:32"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.5-9"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         5,
+         32,
+         9
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Cuidado no deserto (5:32-6:34)\nEm terra Deserta o encontrou entre bramidos de regiões de isoladas e o ser Cold cuidados e o acalentou e o guardou como a menina dos olhos (5:41-5:51)\nSó o senhor foi o seu guia nenhum outro Deus estava com ele (6:03-6:07)\nAlimentou com os frutos do campo deu-lhe a beber mel da Rocha óleo de pedra duríssima (6:12-6:18)",
@@ -218,7 +542,23 @@
        "5:41-5:51",
        "6:03-6:07",
        "6:12-6:18"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.10-14"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         10,
+         32,
+         14
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Jesurum e idolatria (6:34-7:45)\nTodavia jesurum engordou e recalcitrar ou (6:36-6:40)\nDesprezou o Rochedo da sua salvação (6:46-6:50)\nSacrificaram a gênios que não são Deus a divindades desconhecida (6:56-7:02)\nVou ocultar eles o meu rosto e ver o que lhe sucederá em pois são uma geração perversa (7:20-7:26)",
@@ -228,7 +568,23 @@
        "6:46-6:50",
        "6:56-7:02",
        "7:20-7:26"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.15-21"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         15,
+         32,
+         21
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Cólera e contenção (7:46-9:53)\nAcendeu-se o fogo da minha Cólera que arde até o mais profundo da Habitação dos Mortos (7:46-7:53)\nEu teria prometido reduzi-los a pó apagar sua lembrança do meio dos homens caso não ter nesse favorecer os insultos do inimigo (8:30-8:40)\nA mim me pertence a vingança e as represálias para um instante (9:39-9:46)",
@@ -237,7 +593,23 @@
        "7:46-7:53",
        "8:30-8:40",
        "9:39-9:46"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.22-35"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         22,
+         32,
+         35
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Justiça e soberania de Deus (9:53-10:40)\nO senhor fará Justiça ao seu povo e terá compaixão de seus servos (9:55-10:00)\nReconhecer e agora eu só somente Eu Sou Deus (10:23-10:28)\nEu extermino e chama a vida eu Firo e couro e não há quem um arranque de minha mão (10:32-10:40)",
@@ -246,7 +618,23 @@
        "9:55-10:00",
        "10:23-10:28",
        "10:32-10:40"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.36-39"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         36,
+         32,
+         39
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Juízo contra os inimigos e louvor (10:40-11:21)\nMe vingarei dos meus inimigos (10:53-10:56)\nLouvai ao Nações o seu povo por que vingará o sangue dos seus servos (11:10-11:15)",
@@ -254,7 +642,23 @@
        "10:40-11:21",
        "10:53-10:56",
        "11:10-11:15"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.40-43"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         40,
+         32,
+         43
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Encerramento, lei e monte Nebo (11:22-12:55)\nMoisés essa juntamente com Josué filho de num ver o e proferiu todas as palavras desse Cântico aos ouvidos do Povo (11:22-11:33)\nPratique cuidadosamente todas as palavras desta lei (11:48-11:52)\nSobe a montanha de abarim o monte nebo (12:10-12:15)\nVerás pois defronte de ti a terra que darei aos israelitas mas não entrarás Nela (12:46-12:54)",
@@ -264,7 +668,23 @@
        "11:48-11:52",
        "12:10-12:15",
        "12:46-12:54"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 32.44-52"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         32,
+         44,
+         32,
+         52
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    }
@@ -274,7 +694,23 @@
     "texto": "\"Se você quer se manter firme sem titubear, apoie-se nesse Rochedo. Se você quer ter uma casa feliz, equilibrada, uma família estruturada, apoie-se nesse Rochedo.\" (26:08-26:27).",
     "tempos": [
      "26:08-26:27"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 32.4"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       32,
+       4,
+       32,
+       4
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "",

@@ -115,6 +115,8 @@ igual("colchete que não é ligação fica no texto", [lg.topicos[1].texto, lg.t
 igual("ligação: ida e volta", JSON.stringify(A.ler(A.escrever(lg)).aulas[0]), JSON.stringify(lg));
 const e8 = await B.enriquecimento("Rm 12.19", ["aulasLigadas"]);
 igual("Rm 12.19 acha a nota da aula de Dt 32", e8.aulasLigadas.map((x) => x.aula), ["dt-32-curso-biblico-padre-juarez"]);
+igual("toda nota de Dt 26-33 tem referência bíblica", lidas.flatMap((a) => a.avisos.filter((m) => m.startsWith("Sem referência"))), []);
+igual("aviso quando falta referência", A.ler('CAPÍTULO: Dt 30\nTÓPICOS GERAIS\n• "Escolhe pois a vida" (19:15).').aulas[0].avisos.some((m) => m.startsWith("Sem referência")), true);
 const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "public/enriquecimento/aulas/index.json"), "utf8"));
 igual("índice das aulas", idx.map((x) => x.cap), [26, 27, 28, 29, 30, 31, 32, 33]);
 
