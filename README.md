@@ -107,6 +107,8 @@ Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00
 **Referência bíblica em toda nota.** Regra da Alana: além do minuto, toda nota leva a referência do versículo ou trecho,
 conferida no texto da Bíblia (a página avisa "Sem referência bíblica"). A aula inteira fica ligada ao capítulo; cada nota, ao versículo
 ou trecho mais preciso (na dúvida, o trecho); só a nota que explica o episódio inteiro ganha também título ou evento.
+Uma nota pode ter várias ligações ao mesmo tempo. Sermão pastoral: frase específica → o versículo dela; episódio todo → trecho + título
+ou evento; resumo da aula toda → o capítulo (e o título ou evento do capítulo).
 Atenção: as referências seguem a numeração da Almeida. Em Bíblias católicas, Dt 28.69 é o Dt 29.1 da Almeida, e Dt 29.1-28 é o Dt 29.2-29.
 
 **Ligações.** No fim de qualquer item, colchetes ligam a nota a uma parte da Bíblia:

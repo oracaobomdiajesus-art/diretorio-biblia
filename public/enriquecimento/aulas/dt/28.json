@@ -247,9 +247,17 @@
     "tempos": [],
     "liga": {
      "refs": [
+      "dt 28",
       "lc 22.20"
      ],
      "intervalos": [
+      [
+       "dt",
+       28,
+       null,
+       28,
+       null
+      ],
       [
        "lc",
        22,

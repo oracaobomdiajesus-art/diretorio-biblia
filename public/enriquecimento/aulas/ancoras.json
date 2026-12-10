@@ -157,6 +157,25 @@
   "aulaChave": "dt 28",
   "aulaRef": "Deuteronômio 28",
   "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Sermão pastoral",
+  "texto": "Em síntese, a trajetória da salvação revela a transição de alianças locais para uma Nova e Eterna Aliança universal. Esta união, selada pelo sacrifício de Jesus como o novo Moisés, transcende fronteiras e tempos, concretizando-se e renovando-se continuamente na Eucaristia para a remissão de todos.",
+  "tipo": "versiculo",
+  "chave": "dt 28",
+  "intervalos": [
+   [
+    "dt",
+    28,
+    null,
+    28,
+    null
+   ]
+  ]
+ },
+ {
+  "aula": "dt-28-curso-biblico-padre-juarez",
+  "aulaChave": "dt 28",
+  "aulaRef": "Deuteronômio 28",
+  "curso": "Curso Bíblico Padre Juarez",
   "secao": "#costumes dos judeus",
   "texto": "#crenca dos judeus: #felicidade família, casa e vinha são três elementos que representam a felicidade.",
   "tipo": "versiculo",
@@ -807,6 +826,26 @@
   "curso": "Curso Bíblico Padre Juarez",
   "secao": "Tópicos gerais",
   "texto": "A liberdade de escolha entre a vida e a morte (0:41-1:00).",
+  "tipo": "titulo",
+  "alvo": "A vida ou a morte",
+  "chave": "dt 30.15-20",
+  "intervalos": [
+   [
+    "dt",
+    30,
+    15,
+    30,
+    20
+   ]
+  ]
+ },
+ {
+  "aula": "dt-30-curso-biblico-padre-juarez",
+  "aulaChave": "dt 30",
+  "aulaRef": "Deuteronômio 30",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Sermão pastoral",
+  "texto": "\"Deus disse que a lei dele não está acima do ceu nem abaixo da terra, ou seja está ao nosso alcance para que nós possamos cumpri-la. E Deus está disposto a circuncidar o nosso coração ou seja , disposto a mudar o nosso coração para que a gente consiga cumprir sua lei, a nossa parte agora é apenas escolher. Deus diz: Eu ponho diante de você a vida e a morte a bênção e a maldição\" (10:14-10:22). \"Eu quero que você escolha vida\" (10:31). \"Já está nas nossas mãos ser feliz ou não\" (18:46-18:51). \"Escolhe pois a vida\" (19:15).",
   "tipo": "titulo",
   "alvo": "A vida ou a morte",
   "chave": "dt 30.15-20",
@@ -1932,6 +1971,26 @@
   "aulaChave": "dt 33",
   "aulaRef": "Deuteronômio 33",
   "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Sermão pastoral",
+  "texto": "“Deus não amaldiçoa aquilo que não deu certo na nossa vida por frutos das nossas escolhas mas Deus abençoa porque Deus é só amor é só generosidade e ele se transborda em generosidade por nós” (25:24-25:47).",
+  "tipo": "evento",
+  "alvo": "Bênçãos para Cada Tribo",
+  "chave": "dt 33",
+  "intervalos": [
+   [
+    "dt",
+    33,
+    null,
+    33,
+    null
+   ]
+  ]
+ },
+ {
+  "aula": "dt-33-curso-biblico-padre-juarez",
+  "aulaChave": "dt 33",
+  "aulaRef": "Deuteronômio 33",
+  "curso": "Curso Bíblico Padre Juarez",
   "secao": "Tópicos gerais",
   "texto": "“Moisés antes de morrer abençoou as doze tribos de Israel” (0:28-0:31).",
   "tipo": "versiculo",
@@ -1991,6 +2050,26 @@
   "curso": "Curso Bíblico Padre Juarez",
   "secao": "Tópicos gerais",
   "texto": "“Moisés antes de morrer abençoou as doze tribos de Israel” (0:28-0:31).",
+  "tipo": "titulo",
+  "alvo": "A bênção de Moisés",
+  "chave": "dt 33.1-29",
+  "intervalos": [
+   [
+    "dt",
+    33,
+    1,
+    33,
+    29
+   ]
+  ]
+ },
+ {
+  "aula": "dt-33-curso-biblico-padre-juarez",
+  "aulaChave": "dt 33",
+  "aulaRef": "Deuteronômio 33",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Sermão pastoral",
+  "texto": "“Deus não amaldiçoa aquilo que não deu certo na nossa vida por frutos das nossas escolhas mas Deus abençoa porque Deus é só amor é só generosidade e ele se transborda em generosidade por nós” (25:24-25:47).",
   "tipo": "titulo",
   "alvo": "A bênção de Moisés",
   "chave": "dt 33.1-29",

@@ -12,6 +12,10 @@ REGRAS (obrigatórias)
    Outro livro vale quando o professor liga as passagens: [Dt 32.35; Rm 12.19].
    Só quando a nota explica o episódio inteiro, acrescente também o título ou o evento, com o nome exatamente como está na lista: [Dt 30.15-20; título: A vida ou a morte] ou [Dt 29.1; evento: Voltar ao Senhor].
    A aula inteira já fica ligada ao capítulo pela linha CAPÍTULO.
+   Uma nota pode ter várias ligações ao mesmo tempo (trecho + título + evento). No SERMÃO PASTORAL:
+   - se cita uma frase específica, ligue ao versículo dela: [Dt 30.19];
+   - se fala do episódio todo, ligue ao trecho e ao título ou evento: [Dt 30.11-20; título: A vida ou a morte];
+   - se resume a aula toda, ligue ao capítulo (e ao título ou evento do capítulo, se houver): [Dt 33; título: A bênção de Moisés].
 
 FORMATO
 CAPÍTULO: <Livro> <capítulo>
