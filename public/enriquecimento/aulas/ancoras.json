@@ -1,0 +1,78 @@
+[
+ {
+  "aula": "dt-26-curso-biblico-padre-juarez",
+  "aulaChave": "dt 26",
+  "aulaRef": "Deuteronômio 26",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Conexões",
+  "texto": "+/- \"Hoje fizeste ao senhor Teu Deus prometer que Ele seria o Teu Deus\"",
+  "tipo": "versiculo",
+  "chave": "dt 26.17",
+  "intervalos": [
+   [
+    "dt",
+    26,
+    17,
+    26,
+    17
+   ]
+  ]
+ },
+ {
+  "aula": "dt-32-curso-biblico-padre-juarez",
+  "aulaChave": "dt 32",
+  "aulaRef": "Deuteronômio 32",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Conexões",
+  "texto": "+/- \"A mim pertence a vingança...\" / +/- \"Paulo menciona que a Deus pertence a vingança\"",
+  "tipo": "versiculo",
+  "chave": "dt 32.35",
+  "intervalos": [
+   [
+    "dt",
+    32,
+    35,
+    32,
+    35
+   ]
+  ]
+ },
+ {
+  "aula": "dt-32-curso-biblico-padre-juarez",
+  "aulaChave": "dt 32",
+  "aulaRef": "Deuteronômio 32",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Conexões",
+  "texto": "+/- \"tu Moisés não entrarão na terra prometida\"",
+  "tipo": "versiculo",
+  "chave": "dt 32.51-52",
+  "intervalos": [
+   [
+    "dt",
+    32,
+    51,
+    32,
+    52
+   ]
+  ]
+ },
+ {
+  "aula": "dt-32-curso-biblico-padre-juarez",
+  "aulaChave": "dt 32",
+  "aulaRef": "Deuteronômio 32",
+  "curso": "Curso Bíblico Padre Juarez",
+  "secao": "Conexões",
+  "texto": "+/- \"A mim pertence a vingança...\" / +/- \"Paulo menciona que a Deus pertence a vingança\"",
+  "tipo": "versiculo",
+  "chave": "rm 12.19",
+  "intervalos": [
+   [
+    "rm",
+    12,
+    19,
+    12,
+    19
+   ]
+  ]
+ }
+]

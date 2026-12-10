@@ -91,6 +91,45 @@
     };
   }
   function item(texto) { texto = texto.trim(); return { texto: texto, tempos: tempos(texto) }; }
+
+  // ---------- ligações: [Dt 30.19; Dt 30.15-20; título: A vida ou a morte; evento: Voltar ao Senhor] ----------
+  /** Tira do fim do texto os colchetes de ligação. Devolve { texto, liga } (liga = null se não tiver). */
+  function separarLiga(t) {
+    var liga = null, ponto = false;
+    for (;;) {
+      var m = t.match(/\s*\[([^\[\]]+)\]\s*(\.?)\s*$/);
+      if (!m) break;
+      var l = { refs: [], intervalos: [], titulos: [], eventos: [] }, ok = true;
+      m[1].split(/\s*;\s*/).forEach(function (p) {
+        if (!p) return;
+        var mt = p.match(/^t[ií]tulo\s*:\s*(.+)$/i), me = p.match(/^evento\s*:\s*(.+)$/i);
+        if (mt) l.titulos.push(mt[1].trim());
+        else if (me) l.eventos.push(me[1].trim());
+        else {
+          var r = B() && B().lerRef(p.replace(/\bcap[ií]tulo\b/gi, " ").trim());
+          if (!r) { ok = false; return; }
+          l.refs.push(B().chave(r));
+          l.intervalos.push(r.vs ? [r.livro, r.cap, r.vs[0], r.cap, r.vs[r.vs.length - 1]] : [r.livro, r.cap, null, r.cap, null]);
+        }
+      });
+      if (!ok) break;
+      if (m[2]) ponto = true;
+      t = t.slice(0, m.index);
+      if (liga) ["refs", "intervalos", "titulos", "eventos"].forEach(function (k) { l[k] = l[k].concat(liga[k]); });
+      liga = l;
+    }
+    t = t.trim();
+    if (ponto && !/[.!?;:)"”]$/.test(t)) t += ".";
+    return { texto: t, liga: liga };
+  }
+  function ligaTexto(l) {
+    if (!l) return "";
+    var b = B();
+    var partes = l.refs.map(function (r) { return b ? b.abreviado(r) : r; })
+      .concat(l.titulos.map(function (x) { return "título: " + x; }), l.eventos.map(function (x) { return "evento: " + x; }));
+    return partes.length ? " [" + partes.join("; ") + "]" : "";
+  }
+  function comLiga(o, liga) { if (liga) o.liga = liga; return o; }
   function antesDosDoisPontos(t) {
     var m = t.match(/^(.+?):\s+([\s\S]+)$/);
     return m ? [m[1].trim(), m[2].trim()] : null;
@@ -108,13 +147,16 @@
       if (!atual) return;
       var t = atual.linhas.join("\n").trim();
       atual.linhas = null;
-      if (t) atual.destino.push(converter(atual.tipo, t, atual.destino));
+      if (t) {
+        var sl = atual.tipo === "legendas" ? { texto: t, liga: null } : separarLiga(t);
+        atual.destino.push(comLiga(converter(atual.tipo, sl.texto), sl.liga));
+      }
       atual = null;
     }
     function fecharSecao() {
       fecharItem();
       if (secao === "rascunho" && a) a.rascunho = (a.rascunho ? a.rascunho + "\n" : "") + buf.join("\n").trim();
-      if (secao === "sermao" && a) paragrafos(buf).forEach(function (p) { a.sermao.push(item(p)); });
+      if (secao === "sermao" && a) paragrafos(buf).forEach(function (p) { var sl = separarLiga(p); a.sermao.push(comLiga(item(sl.texto), sl.liga)); });
       buf = [];
     }
     function garantirAula() {
@@ -287,7 +329,7 @@
     function bloco(titulo, linhas) { if (linhas.length) { L.push("", titulo); linhas.forEach(function (l) { L.push(l); }); } }
     function lista(itens, num, f) {
       return itens.map(function (it, i) {
-        var t = (f ? f(it) : it.texto).split("\n");
+        var t = ((f ? f(it) : it.texto) + ligaTexto(it.liga)).split("\n");
         return (num ? (i + 1) + ") " : "• ") + t[0] + (t.length > 1 ? "\n" + t.slice(1).join("\n") : "");
       });
     }
@@ -302,10 +344,10 @@
       return (refs ? refs + ": " : "") + c.nota;
     }));
     bloco("DÚVIDAS", [].concat.apply([], x.duvidas.map(function (d) {
-      return ["• Pergunta: " + d.pergunta].concat(d.resposta ? ["Resposta: " + d.resposta] : []);
+      return d.resposta ? ["• Pergunta: " + d.pergunta, "Resposta: " + d.resposta + ligaTexto(d.liga)] : ["• Pergunta: " + d.pergunta + ligaTexto(d.liga)];
     })));
     x.secoes.forEach(function (s) { bloco("SEÇÃO: " + s.titulo, lista(s.itens, s.numerada)); });
-    bloco("SERMÃO PASTORAL", x.sermao.map(function (s, i) { return (i ? "\n" : "") + s.texto; }));
+    bloco("SERMÃO PASTORAL", x.sermao.map(function (s, i) { return (i ? "\n" : "") + s.texto + ligaTexto(s.liga); }));
     if (x.rascunho) bloco("RASCUNHO", [x.rascunho]);
     return L.join("\n") + "\n";
   }
@@ -333,6 +375,31 @@
     });
   }
 
+  /** Todas as ligações de uma aula: [{ secao, texto, liga }] */
+  function ligacoes(x) {
+    var out = [];
+    function ver(secao, it, texto) { if (it.liga) out.push({ secao: secao, texto: texto, liga: it.liga }); }
+    x.topicos.forEach(function (i) { ver("Tópicos gerais", i, i.texto); });
+    x.linhaDoTempo.forEach(function (i) { ver("Linha do tempo", i, i.texto); });
+    x.palavras.forEach(function (i) { ver("Palavras", i, (i.termo ? i.termo + ": " : "") + i.definicao); });
+    x.conexoes.forEach(function (i) {
+      // os versículos da própria conexão (Dt 32.35 → Rm 12.19) também são ligações
+      var l = i.liga ? JSON.parse(JSON.stringify(i.liga)) : { refs: [], intervalos: [], titulos: [], eventos: [] };
+      i.refs.forEach(function (c) {
+        if (l.refs.indexOf(c) >= 0) return;
+        var r = B() && B().lerRef(c);
+        if (!r) return;
+        l.refs.push(c);
+        l.intervalos.push(r.vs ? [r.livro, r.cap, r.vs[0], r.cap, r.vs[r.vs.length - 1]] : [r.livro, r.cap, null, r.cap, null]);
+      });
+      if (l.refs.length || l.titulos.length || l.eventos.length) out.push({ secao: "Conexões", texto: i.nota, liga: l });
+    });
+    x.duvidas.forEach(function (i) { ver("Dúvidas", i, i.pergunta); });
+    x.secoes.forEach(function (s) { s.itens.forEach(function (i) { ver(s.titulo, i, i.texto); }); });
+    x.sermao.forEach(function (i) { ver("Sermão pastoral", i, i.texto); });
+    return out;
+  }
+
   function mesclar(lista, aula) {
     var l = (lista || []).filter(function (x) { return x.id !== aula.id; });
     l.push(aula);
@@ -342,7 +409,7 @@
 
   raiz.Aulas = {
     formato: FORMATO,
-    ler: ler, escrever: escrever, verificar: verificar, citacoes: citacoes, mesclar: mesclar, caminho: caminho,
+    ler: ler, escrever: escrever, ligacoes: ligacoes, separarLiga: separarLiga, verificar: verificar, citacoes: citacoes, mesclar: mesclar, caminho: caminho,
     tempos: tempos, segundos: segundos, idVideo: idVideo, linkTempo: linkTempo,
   };
   if (typeof module === "object" && module.exports) module.exports = raiz.Aulas;

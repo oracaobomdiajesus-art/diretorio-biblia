@@ -7,6 +7,10 @@ REGRAS (obrigatórias)
 4) Antes de responder, confira cada trecho entre aspas: ele precisa estar na transcrição palavra por palavra. Se não estiver, tire.
 5) Responda só com o texto no formato abaixo, sem comentários antes ou depois, sem negrito, sem tabelas e sem markdown. Use exatamente estes títulos, em maiúsculas, cada um sozinho na linha. Seção sem conteúdo fica de fora.
 6) A transcrição do YouTube vem com o minuto numa linha e a frase na linha de baixo. Junte as frases para achar os trechos, mas guarde os minutos.
+7) LIGAÇÕES: no fim de cada item, quando der para saber, ponha entre colchetes a que parte da Bíblia ele se liga:
+   [Dt 30.19] um versículo · [Dt 30.15-20] um trecho · [Dt 30] o capítulo · [título: A vida ou a morte] um título · [evento: Voltar ao Senhor] um evento.
+   Pode juntar vários com ponto e vírgula: [Dt 30.19; título: A vida ou a morte].
+   Use o texto do capítulo (se eu mandar) para achar o versículo certo. Títulos e eventos: use só os nomes exatamente como aparecem na lista que eu mandar. Na dúvida, não ponha ligação.
 
 FORMATO
 CAPÍTULO: <Livro> <capítulo>
@@ -23,10 +27,10 @@ TAGS
 • #OutraTag
 
 TÓPICOS GERAIS
-• Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss).
+• Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss). [Dt 30.19; título: Nome do título]
 
 LINHA DO TEMPO
-1) "trecho dito no vídeo" (m:ss-m:ss);
+1) "trecho dito no vídeo" (m:ss-m:ss); [Dt 29.1]
 
 PALAVRAS
 • Termo: "definição dita no vídeo" (m:ss-m:ss).

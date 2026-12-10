@@ -40,6 +40,7 @@
   .aula blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--destaque); background: #fbf6ee; white-space: pre-line; }
   .tag { display:inline-block; font-family: system-ui, sans-serif; font-size: 12px; background:#f3eadb; color: var(--destaque); border-radius: 10px; padding: 1px 8px; margin: 0 4px 4px 0; }
   a.t { font-family: system-ui, sans-serif; font-size: 0.86em; text-decoration: none; background: #f3eadb; border-radius: 4px; padding: 0 3px; }
+  .liga { display:inline-block; font-family: system-ui, sans-serif; font-size: 11.5px; background:#eef3fb; color:#2d4f86; border-radius: 10px; padding: 0 7px; margin-left: 4px; white-space: nowrap; text-decoration:none; }
   .acoes { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; border-top: 1px dashed var(--linha); padding-top: 12px; }
   .lista-aulas { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0; }
   .lista-aulas button { background:#fff; color: var(--destaque); }
@@ -56,7 +57,7 @@
   <div class="passos">
     <div class="cartao"><b>Gemini do YouTube</b><p>No vídeo, toque em <i>Perguntar</i> e cole este prompt. Troque o capítulo no fim.</p><button class="sec" data-prompt="aula-gemini">Copiar prompt</button></div>
     <div class="cartao"><b>Gemini, parte 2</b><p>Para a descrição literal por partes (como o Cântico de Moisés).</p><button class="sec" data-prompt="aula-gemini-parte2">Copiar prompt</button></div>
-    <div class="cartao"><b>Transcrição do trecho</b><p>Para anotar à mão. Também dá para usar <i>Mostrar transcrição</i> embaixo do vídeo, ou o <a href="https://colab.research.google.com/drive/1JPwPWtAXpAI8VQbIAS6Dr2L14C8VWVEq" target="_blank" rel="noopener">notebook do Colab</a>, que já monta o pacote para o Claude.</p><button class="sec" data-prompt="aula-transcricao">Copiar prompt</button></div>
+    <div class="cartao"><b>Transcrição do trecho</b><p>Para anotar à mão. Também dá para usar <i>Mostrar transcrição</i> embaixo do vídeo, ou o <a href="https://colab.research.google.com/drive/19J3LmqCGOv5iHiHts9969jWhPT9iUx32" target="_blank" rel="noopener">notebook do Colab</a>, que já monta o pacote para o Claude.</p><button class="sec" data-prompt="aula-transcricao">Copiar prompt</button></div>
     <div class="cartao"><b>Agente do Claude</b><p>Cole este prompt no Claude, depois a transcrição e o capítulo.</p><button class="sec" data-prompt="aula-claude">Copiar prompt</button></div>
   </div>
   <details class="ui" style="margin-top:10px"><summary>Ver os prompts</summary><pre id="prompts-texto"></pre></details>
@@ -133,9 +134,28 @@
       }) + ")";
     });
   }
+  function ligas(l) {
+    if (!l) return "";
+    return l.refs.map(function (r) { return '<a class="liga" href="./?ref=' + encodeURIComponent(r) + '" title="Ligado ao versículo">' + esc(Biblia.abreviado(r)) + "</a>"; }).join("") +
+      l.titulos.map(function (x) { return '<span class="liga" title="Ligado ao título">título: ' + esc(x) + "</span>"; }).join("") +
+      l.eventos.map(function (x) { return '<span class="liga" title="Ligado ao evento">evento: ' + esc(x) + "</span>"; }).join("");
+  }
+  // nomes de títulos e eventos do Glossário, para avisar quando uma ligação não bate
+  var nomesGlossario = null;
+  function carregarNomes() {
+    if (!nomesGlossario) nomesGlossario = Promise.all(["titulos", "eventos"].map(function (n) {
+      return fetch(base + "enriquecimento/glossario/" + n + ".json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    })).then(function (l) {
+      var f = function (lista) { var o = {}; lista.forEach(function (x) { o[x.titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()] = 1; }); return o; };
+      return { titulos: f(l[0]), eventos: f(l[1]) };
+    });
+    return nomesGlossario;
+  }
   function mostrar(a, comAcoes) {
     var v = a.video, h = [];
-    var tf = function (t) { return comTempos(t, v); };
+    var tf0 = function (t) { return comTempos(t, v); };
+    // texto + as ligações (versículo, trecho, título, evento) em etiquetas azuis
+    var tf = function (t, it) { return tf0(t) + ligas(it && it.liga); };
     var li = function (itens, f) { return itens.map(function (x) { return "<li>" + f(x) + "</li>"; }).join(""); };
     h.push('<div class="aula">');
     h.push("<h3>" + esc(a.titulo || a.ref) + "</h3>");
@@ -144,17 +164,17 @@
     h.push('<div class="meta">' + meta.map(function (m) { return m.indexOf("<a ") === 0 ? m : esc(m); }).join(" · ") + "</div>");
     if (a.tags.length) h.push("<div>" + a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>");
     if (a.legendas.length) h.push("<h4>Legendas</h4><ul>" + li(a.legendas, function (l) { return "<b>" + esc(l.tag) + "</b>" + (l.significado ? ": " + esc(l.significado) : ""); }) + "</ul>");
-    if (a.topicos.length) h.push("<h4>Tópicos gerais</h4><ul>" + li(a.topicos, function (x) { return tf(x.texto); }) + "</ul>");
-    if (a.linhaDoTempo.length) h.push("<h4>Linha do tempo</h4><ol>" + li(a.linhaDoTempo, function (x) { return tf(x.texto); }) + "</ol>");
-    if (a.palavras.length) h.push("<h4>Palavras</h4><ul>" + li(a.palavras, function (p) { return (p.termo ? "<b>" + esc(p.termo) + ":</b> " : "") + tf(p.definicao); }) + "</ul>");
+    if (a.topicos.length) h.push("<h4>Tópicos gerais</h4><ul>" + li(a.topicos, function (x) { return tf(x.texto, x); }) + "</ul>");
+    if (a.linhaDoTempo.length) h.push("<h4>Linha do tempo</h4><ol>" + li(a.linhaDoTempo, function (x) { return tf(x.texto, x); }) + "</ol>");
+    if (a.palavras.length) h.push("<h4>Palavras</h4><ul>" + li(a.palavras, function (p) { return (p.termo ? "<b>" + esc(p.termo) + ":</b> " : "") + tf(p.definicao, p); }) + "</ul>");
     if (a.conexoes.length) h.push("<h4>Referências e conexões</h4><ul>" + li(a.conexoes, function (c) {
-      return c.refs.map(function (r) { return "<b>" + esc(Biblia.abreviado(r)) + "</b>"; }).join(" → ") + (c.refs.length ? ": " : "") + tf(c.nota);
+      return c.refs.map(function (r) { return "<b>" + esc(Biblia.abreviado(r)) + "</b>"; }).join(" → ") + (c.refs.length ? ": " : "") + tf(c.nota, c);
     }) + "</ul>");
-    if (a.duvidas.length) h.push("<h4>Dúvidas</h4><ul>" + li(a.duvidas, function (d) { return "<b>" + esc(d.pergunta) + "</b>" + (d.resposta ? "<br>" + tf(d.resposta) : ""); }) + "</ul>");
+    if (a.duvidas.length) h.push("<h4>Dúvidas</h4><ul>" + li(a.duvidas, function (d) { return "<b>" + esc(d.pergunta) + "</b>" + (d.resposta ? "<br>" + tf(d.resposta) : "") + ligas(d.liga); }) + "</ul>");
     a.secoes.forEach(function (s) {
-      h.push("<h4>" + esc(s.titulo) + "</h4>" + (s.numerada ? "<ol>" : "<ul>") + li(s.itens, function (x) { return tf(x.texto); }) + (s.numerada ? "</ol>" : "</ul>"));
+      h.push("<h4>" + esc(s.titulo) + "</h4>" + (s.numerada ? "<ol>" : "<ul>") + li(s.itens, function (x) { return tf(x.texto, x); }) + (s.numerada ? "</ol>" : "</ul>"));
     });
-    if (a.sermao.length) h.push("<h4>Sermão pastoral</h4>" + a.sermao.map(function (s) { return "<blockquote>" + tf(s.texto) + "</blockquote>"; }).join(""));
+    if (a.sermao.length) h.push("<h4>Sermão pastoral</h4>" + a.sermao.map(function (s) { return "<blockquote>" + tf(s.texto, s) + "</blockquote>"; }).join(""));
     if (a.rascunho) h.push('<h4>Rascunho</h4><blockquote style="border-color:var(--linha)">' + esc(a.rascunho) + "</blockquote>");
     if (comAcoes) h.push(comAcoes);
     h.push("</div>");
@@ -187,6 +207,19 @@
         '<span class="nota" data-status></span></div>'));
     });
     $("saida").innerHTML = h.join("");
+    carregarNomes().then(function (nomes) {
+      var ruins = [];
+      r.aulas.forEach(function (a) {
+        Aulas.ligacoes(a).forEach(function (l) {
+          [["titulos", "título"], ["eventos", "evento"]].forEach(function (p) {
+            l.liga[p[0]].forEach(function (n) {
+              if (!nomes[p[0]][n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()]) ruins.push(a.ref + ": " + p[1] + " \u201c" + n + "\u201d não existe no Glossário");
+            });
+          });
+        });
+      });
+      if (ruins.length) $("saida").insertAdjacentHTML("afterbegin", '<div class="avisos ruim"><b>Ligações sem destino</b><ul>' + ruins.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>");
+    });
   }
   // a lista do capítulo já com esta aula (mantém as outras aulas do mesmo capítulo)
   function arquivoFinal(a) {
@@ -243,6 +276,11 @@
       $("ver").innerHTML = e.aulas.length
         ? e.aulas.map(function (a, i) { return mostrar(a, '<div class="acoes"><button class="sec" data-editar="' + i + '">Editar</button></div>'); }).join("")
         : '<p class="nota">Ainda não há aulas para ' + esc(Biblia.rotulo(ref)) + ".</p>";
+      return Biblia.enriquecimento(ref, ["aulasLigadas"]).then(function (l) {
+        var de = l.aulasLigadas.filter(function (x) { return x.aulaChave !== Biblia.chave(ref); });
+        if (de.length) $("ver").insertAdjacentHTML("beforeend", '<div class="aula"><h4 style="margin-top:0">Notas de outras aulas ligadas a ' + esc(Biblia.rotulo(ref)) + "</h4><ul>" +
+          de.map(function (x) { return "<li>" + esc(x.texto) + ' <a class="liga" href="?ref=' + encodeURIComponent(x.aulaChave) + '">' + esc(x.aulaRef + " · " + x.secao) + "</a></li>"; }).join("") + "</ul></div>");
+      });
     }).catch(function (err) { $("ver").innerHTML = '<p class="erro">' + esc(err.message) + "</p>"; });
   }
   $("abrir").addEventListener("click", function () { abrir(); });

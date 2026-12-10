@@ -104,8 +104,17 @@ Cada aula vira um JSON com `id`, `chave` (`"dt 30"`), `intervalos`, `titulo`, `v
 `legendas`, `tags`, `topicos`, `linhaDoTempo`, `palavras`, `conexoes`, `duvidas`, `secoes`, `sermao`, `rascunho` e `avisos`.
 Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00"]`).
 
+**Ligações.** No fim de qualquer item, colchetes ligam a nota a uma parte da Bíblia:
+`[Dt 30.19]` (versículo), `[Dt 30.15-20]` (trecho), `[Dt 30]` (capítulo), `[título: A vida ou a morte]`, `[evento: Voltar ao Senhor]`,
+ou vários juntos: `[Dt 30.19; título: A vida ou a morte]`. Títulos e eventos usam o nome exato do Glossário.
+O item guarda isso em `liga` (`refs`, `intervalos`, `titulos`, `eventos`). `ferramentas/aulas.mjs indice` junta todas as ligações
+em `enriquecimento/aulas/ancoras.json` (títulos e eventos ganham os versículos deles), e
+`Biblia.enriquecimento("Rm 12.19", ["aulasLigadas"])` acha as notas de qualquer aula ligadas àquele versículo.
+O índice e as ligações são refeitos sozinhos a cada publicação no Cloudflare (`build.command` no `wrangler.jsonc`).
+
 Transcrição com minutos: notebook do Colab `ferramentas/colab/transcricao-aula.ipynb` (cópia no Drive, pasta Diretório-Biblia).
-Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude.
+Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude,
+já com o texto do capítulo e os títulos e eventos dele, para o agente fazer as ligações.
 
 `Biblia.enriquecimento("Dt 30.19", ["aulas"])` devolve as aulas do capítulo. Pelo terminal:
 `node ferramentas/aulas.mjs importar fontes/aulas/arquivo.txt --curso "..." --video URL`.
@@ -130,7 +139,7 @@ As primeiras aulas (Deuteronômio 26 a 33) vieram de `fontes/aulas/deuteronomio-
   Biblia.abreviado("Romanos 8.28");// "Rm 8.28"
   Biblia.chaves("Rm 8.28-30");     // ["rm 8.28", "rm 8.29", "rm 8.30"]
   Biblia.enriquecimento("Rm 8.28").then(function (e) {
-    e.titulos; e.eventos; e.anotacoes; e.tags; e.filmes; e.imagens; e.links; e.aulas;
+    e.titulos; e.eventos; e.anotacoes; e.tags; e.filmes; e.imagens; e.links; e.aulas; e.aulasLigadas;
   });
 </script>
 ```

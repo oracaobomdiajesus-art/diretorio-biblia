@@ -6,6 +6,7 @@ REGRAS (obrigatórias)
 3) Antes das aspas você pode pôr um rótulo curto de até 6 palavras, seguido de dois-pontos. Exemplo: • Transição de liderança: "Josué vos conduzirá" (3:13-3:17).
 4) Responda em texto simples, sem negrito, sem tabelas e sem markdown. Use exatamente os títulos abaixo, em maiúsculas, cada um sozinho na linha.
 5) Se uma seção não tiver nada no vídeo, deixe a seção fora. Não invente.
+6) No fim de cada item, se o professor disser de qual versículo está falando, ponha entre colchetes: [Dt 30.19] para um versículo, [Dt 30.15-20] para um trecho. Na dúvida, não ponha.
 
 FORMATO
 CAPÍTULO: <Livro> <capítulo>   (ex.: Deuteronômio 30)
@@ -20,7 +21,7 @@ TAGS
 • #OutraTag
 
 TÓPICOS GERAIS
-• Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss).
+• Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss). [Dt 30.19]
 
 LINHA DO TEMPO
 1) "trecho dito no vídeo" (m:ss-m:ss);

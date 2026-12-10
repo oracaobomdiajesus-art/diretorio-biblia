@@ -109,6 +109,12 @@ const g = A.ler(`## **TÓPICOS GERAIS**\n\n### CABEÇALHO DO TÓPICO\nDeuteronô
 igual("formato do protótipo (sem CAPÍTULO:)", [g.chave, g.tags, g.topicos.length], ["dt 30", ["#Biblia"], 1]);
 const v = A.ler('CAPÍTULO: Dt 30\nTÓPICOS GERAIS\n• "Escolhe pois a vida" (19:15).\n• "Frase inventada pela IA" (1:00).').aulas[0];
 igual("verificar contra a transcrição", A.verificar(v, "19:14\nentão escolhe, pois, a vida\n19:20\noutra coisa"), ["Frase inventada pela IA"]);
+const lg = A.ler('CAPÍTULO: Dt 30\nTÓPICOS GERAIS\n• "Escolhe pois a vida" (19:15). [Dt 30.19; título: A vida ou a morte; evento: Lembre-se!]\n• Texto com [sic] (1:00)').aulas[0];
+igual("ligação no fim do item", lg.topicos[0].liga, { refs: ["dt 30.19"], intervalos: [["dt", 30, 19, 30, 19]], titulos: ["A vida ou a morte"], eventos: ["Lembre-se!"] });
+igual("colchete que não é ligação fica no texto", [lg.topicos[1].texto, lg.topicos[1].liga], ["Texto com [sic] (1:00)", undefined]);
+igual("ligação: ida e volta", JSON.stringify(A.ler(A.escrever(lg)).aulas[0]), JSON.stringify(lg));
+const e8 = await B.enriquecimento("Rm 12.19", ["aulasLigadas"]);
+igual("Rm 12.19 acha a nota da aula de Dt 32", e8.aulasLigadas.map((x) => x.aula), ["dt-32-curso-biblico-padre-juarez"]);
 const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "public/enriquecimento/aulas/index.json"), "utf8"));
 igual("índice das aulas", idx.map((x) => x.cap), [26, 27, 28, 29, 30, 31, 32, 33]);
 

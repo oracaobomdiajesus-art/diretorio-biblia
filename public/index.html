@@ -110,9 +110,10 @@
       filmes: function (x) { return esc(x.titulo) + (x.ano ? " (" + x.ano + ")" : ""); },
       imagens: function (x) { return '<a href="' + esc(x.imagem) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a>"; },
       links: function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titulo) + "</a> <small>" + esc(x.tipo || "") + "</small>"; },
+      aulasLigadas: function (x) { return esc(x.texto.length > 90 ? x.texto.slice(0, 87) + "…" : x.texto) + ' <small>(<a href="aulas.html?ref=' + encodeURIComponent(x.aulaChave) + '">' + esc(x.aulaRef + " · " + x.secao) + "</a>)</small>"; },
       aulas: function (x) { return '<a href="aulas.html?ref=' + encodeURIComponent(x.chave) + '">' + esc(x.titulo) + "</a> <small>(" + esc([x.ref, x.curso].filter(Boolean).join(" · ")) + ")</small>"; },
     };
-    var nomes = { titulos: "Títulos", eventos: "Eventos", anotacoes: "Anotações", tags: "Tags", filmes: "Filmes", imagens: "Imagens", links: "Links", aulas: "Aulas em vídeo" };
+    var nomes = { titulos: "Títulos", eventos: "Eventos", anotacoes: "Anotações", tags: "Tags", filmes: "Filmes", imagens: "Imagens", links: "Links", aulas: "Aulas em vídeo", aulasLigadas: "Notas de aulas ligadas" };
     Biblia.enriquecimento(t).then(function (e) {
       var h = Biblia.camadas().filter(function (c) { return e[c].length; }).map(function (c) {
         return "<h3>" + nomes[c] + " (" + e[c].length + ")</h3><ul>" + e[c].slice(0, 12).map(function (x) { return "<li>" + fmt[c](x) + "</li>"; }).join("") + "</ul>";
@@ -148,6 +149,8 @@
     return "<tr><td>" + l.ordem + "</td><td>" + l.slug + "</td><td>" + esc(l.nome) + "</td><td>" + esc(l.abr) + "</td><td>" + l.usfm + "</td><td>" + l.capitulos + "</td><td>" + esc(l.grupo) + "</td></tr>";
   }).join("");
 
+  var q = new URLSearchParams(location.search).get("ref");
+  if (q) $("ref").value = q;
   buscar(); abrir();
 })();
 </script>

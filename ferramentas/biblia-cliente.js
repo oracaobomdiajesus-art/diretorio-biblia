@@ -181,6 +181,8 @@
     links: "enriquecimento/links.json",
     // aulas em vídeo: um arquivo por capítulo (enriquecimento/aulas/<livro>/<cap>.json)
     aulas: function (r) { return "enriquecimento/aulas/" + r.livro + "/" + r.cap + ".json"; },
+    // notas de aulas ligadas a este versículo, trecho, título ou evento (de qualquer capítulo)
+    aulasLigadas: "enriquecimento/aulas/ancoras.json",
   };
   function intervalosDe(item) {
     if (item.intervalos) return item.intervalos;
