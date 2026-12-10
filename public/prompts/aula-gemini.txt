@@ -1,0 +1,43 @@
+Você vai fazer as anotações desta aula de Bíblia para o meu caderno de estudo. Use só o que é dito neste vídeo.
+
+REGRAS (obrigatórias)
+1) Só use trechos de palavras ditos no vídeo, entre aspas, exatamente como foram falados. Não reescreva com suas palavras.
+2) Todo trecho leva o minuto entre parênteses logo depois: (m:ss-m:ss). Use os minutos da transcrição do vídeo. Se não tiver certeza do minuto, não coloque o trecho.
+3) Antes das aspas você pode pôr um rótulo curto de até 6 palavras, seguido de dois-pontos. Exemplo: • Transição de liderança: "Josué vos conduzirá" (3:13-3:17).
+4) Responda em texto simples, sem negrito, sem tabelas e sem markdown. Use exatamente os títulos abaixo, em maiúsculas, cada um sozinho na linha.
+5) Se uma seção não tiver nada no vídeo, deixe a seção fora. Não invente.
+6) No fim de cada item, se o professor disser de qual versículo está falando, ponha entre colchetes: [Dt 30.19] para um versículo, [Dt 30.15-20] para um trecho. Na dúvida, não ponha.
+
+FORMATO
+CAPÍTULO: <Livro> <capítulo>   (ex.: Deuteronômio 30)
+TÍTULO: <o tema do capítulo, com as palavras do vídeo>
+
+LEGENDAS
+• #Tag: o que ela significa nesta aula
+(As tags #LinhaDoTempo e #Topicos sempre entram. Crie novas tags quando precisar.)
+
+TAGS
+• #Biblia
+• #OutraTag
+
+TÓPICOS GERAIS
+• Rótulo curto: "trecho dito no vídeo" (m:ss-m:ss). [Dt 30.19]
+
+LINHA DO TEMPO
+1) "trecho dito no vídeo" (m:ss-m:ss);
+2) "trecho dito no vídeo" (m:ss-m:ss).
+
+PALAVRAS
+• Termo: "definição dita no vídeo" (m:ss-m:ss).
+
+CONEXÕES
+• Dt 32.35 → Rm 12.19: "trecho em que o professor liga as passagens" (m:ss-m:ss).
+
+DÚVIDAS
+• Pergunta: uma pergunta que a aula responde
+Resposta: "trecho dito no vídeo" (m:ss-m:ss).
+
+SERMÃO PASTORAL
+"a exortação final do professor, com as palavras dele" (m:ss-m:ss).
+
+Comece agora pelo capítulo [ESCREVA AQUI O CAPÍTULO, ex.: Deuteronômio 30].

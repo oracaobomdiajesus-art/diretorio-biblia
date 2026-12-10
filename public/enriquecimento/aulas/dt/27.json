@@ -1,0 +1,38 @@
+[
+ {
+  "formato": "aula-1",
+  "id": "dt-27-curso-biblico-padre-juarez",
+  "chave": "dt 27",
+  "livro": "dt",
+  "cap": 27,
+  "ref": "Deuteronômio 27",
+  "intervalos": [
+   [
+    "dt",
+    27,
+    null,
+    27,
+    null
+   ]
+  ],
+  "titulo": "Prescrições para a entrada; as doze maldições; Montes",
+  "video": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
+  "data": "",
+  "fonte": "manual",
+  "legendas": [],
+  "tags": [],
+  "topicos": [],
+  "linhaDoTempo": [],
+  "palavras": [],
+  "conexoes": [],
+  "duvidas": [],
+  "secoes": [],
+  "sermao": [],
+  "rascunho": "",
+  "avisos": [
+   "falta o link do vídeo (sem ele os minutos não viram link)"
+  ]
+ }
+]

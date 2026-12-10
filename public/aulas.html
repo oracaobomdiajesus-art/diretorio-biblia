@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas em vídeo · Bíblia central</title>
+<style>
+  :root { --tinta:#2b2118; --suave:#7a6a58; --papel:#fbf8f2; --linha:#e6dccb; --destaque:#8a4b1f; --aviso:#9a6a00; --erro:#a3271c; --ok:#2e6b34; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 Georgia, "Times New Roman", serif; color:var(--tinta); background:var(--papel); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; border-bottom: 1px solid var(--linha); padding-bottom: 6px; }
+  p.sub { margin: 0 0 18px; color: var(--suave); }
+  a { color: var(--destaque); }
+  .ui, input, select, button, textarea, label, .nota { font-family: system-ui, sans-serif; font-size: 14px; }
+  input, select, textarea { padding: 7px 9px; border:1px solid var(--linha); border-radius:6px; background:#fff; color:var(--tinta); width: 100%; }
+  textarea { font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.45; min-height: 220px; resize: vertical; }
+  button { padding: 7px 12px; border:1px solid var(--destaque); border-radius:6px; background: var(--destaque); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color: var(--destaque); }
+  .linha { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  label { display:block; color: var(--suave); margin-bottom: 3px; }
+  .botoes { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0; }
+  .passos { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .cartao { background:#fff; border:1px solid var(--linha); border-radius:8px; padding: 12px 14px; }
+  .cartao b { font-family: system-ui, sans-serif; font-size: 14px; }
+  .cartao p { margin: 4px 0 10px; font-size: 14px; color: var(--suave); font-family: system-ui, sans-serif; }
+  details pre { white-space: pre-wrap; background:#2b2118; color:#f3eadb; padding: 12px 14px; border-radius: 8px; font-size: 12.5px; max-height: 340px; overflow:auto; }
+  .nota { color: var(--suave); }
+  .avisos { margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: #fff8e6; border: 1px solid #f0dca8; font-family: system-ui, sans-serif; font-size: 13px; }
+  .avisos.ruim { background: #fdeeee; border-color: #efc4c0; }
+  .avisos.bom { background: #eef7ef; border-color: #c4e0c7; }
+  .avisos ul { margin: 4px 0 0; padding-left: 18px; }
+  .aula { background:#fff; border:1px solid var(--linha); border-radius:10px; padding: 18px 20px; margin: 14px 0; }
+  .aula h3 { margin: 0; font-size: 21px; }
+  .aula .meta { font-family: system-ui, sans-serif; font-size: 13px; color: var(--suave); margin: 2px 0 10px; }
+  .aula h4 { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--suave); margin: 16px 0 4px; }
+  .aula ul, .aula ol { margin: 0; padding-left: 22px; }
+  .aula li { margin-bottom: 4px; white-space: pre-line; }
+  .aula blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--destaque); background: #fbf6ee; white-space: pre-line; }
+  .tag { display:inline-block; font-family: system-ui, sans-serif; font-size: 12px; background:#f3eadb; color: var(--destaque); border-radius: 10px; padding: 1px 8px; margin: 0 4px 4px 0; }
+  a.t { font-family: system-ui, sans-serif; font-size: 0.86em; text-decoration: none; background: #f3eadb; border-radius: 4px; padding: 0 3px; }
+  .liga { display:inline-block; font-family: system-ui, sans-serif; font-size: 11.5px; background:#eef3fb; color:#2d4f86; border-radius: 10px; padding: 0 7px; margin-left: 4px; white-space: nowrap; text-decoration:none; }
+  .acoes { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; border-top: 1px dashed var(--linha); padding-top: 12px; }
+  .lista-aulas { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0; }
+  .lista-aulas button { background:#fff; color: var(--destaque); }
+  .ok { color: var(--ok); } .erro { color: var(--erro); }
+  footer { margin-top: 40px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Aulas em vídeo</h1>
+  <p class="sub">Anotações das aulas de Bíblia do YouTube, guardadas por capítulo na Bíblia central. <a href="./">Voltar para a Bíblia central</a></p>
+
+  <h2>1. Pegar as anotações</h2>
+  <div class="passos">
+    <div class="cartao"><b>Gemini do YouTube</b><p>No vídeo, toque em <i>Perguntar</i> e cole este prompt. Troque o capítulo no fim.</p><button class="sec" data-prompt="aula-gemini">Copiar prompt</button></div>
+    <div class="cartao"><b>Gemini, parte 2</b><p>Para a descrição literal por partes (como o Cântico de Moisés).</p><button class="sec" data-prompt="aula-gemini-parte2">Copiar prompt</button></div>
+    <div class="cartao"><b>Transcrição do trecho</b><p>Para anotar à mão. Também dá para usar <i>Mostrar transcrição</i> embaixo do vídeo, ou o <a href="https://colab.research.google.com/drive/19J3LmqCGOv5iHiHts9969jWhPT9iUx32" target="_blank" rel="noopener">notebook do Colab</a>, que já monta o pacote para o Claude.</p><button class="sec" data-prompt="aula-transcricao">Copiar prompt</button></div>
+    <div class="cartao"><b>Agente do Claude</b><p>Cole este prompt no Claude, depois a transcrição e o capítulo.</p><button class="sec" data-prompt="aula-claude">Copiar prompt</button></div>
+  </div>
+  <details class="ui" style="margin-top:10px"><summary>Ver os prompts</summary><pre id="prompts-texto"></pre></details>
+
+  <h2>2. Colar e conferir</h2>
+  <div class="linha">
+    <div><label for="video">Link do vídeo</label><input id="video" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+    <div><label for="curso">Curso</label><input id="curso" type="text" placeholder="Ex.: Curso de Bíblia"></div>
+    <div><label for="professor">Professor</label><input id="professor" type="text"></div>
+    <div><label for="fonte">Feito com</label><select id="fonte"><option value="gemini">Gemini do YouTube</option><option value="claude">Agente do Claude</option><option value="manual">À mão</option></select></div>
+  </div>
+  <label for="texto">Anotações (o texto que o Gemini ou o Claude devolveu)</label>
+  <textarea id="texto" placeholder="CAPÍTULO: Deuteronômio 30&#10;TÍTULO: ...&#10;&#10;TÓPICOS GERAIS&#10;• Rótulo: &quot;trecho do vídeo&quot; (0:41-1:00)."></textarea>
+  <details class="ui" style="margin-top:8px"><summary>Conferir as citações com a transcrição (opcional)</summary>
+    <p class="nota">Cole a transcrição do vídeo. A página mostra os trechos entre aspas que não aparecem nela (regra 1: só palavras ditas no vídeo).</p>
+    <textarea id="transcricao" style="min-height:140px" placeholder="0:41&#10;eu ponho diante de você a vida e a morte..."></textarea>
+  </details>
+  <div class="botoes"><button id="converter">Converter</button><button class="sec" id="limpar">Limpar</button></div>
+  <div id="saida"></div>
+
+  <h2>3. Ver as aulas guardadas</h2>
+  <div class="lista-aulas" id="indice"><span class="nota">Carregando…</span></div>
+  <div class="linha">
+    <div><label for="v-livro">Livro</label><select id="v-livro"></select></div>
+    <div><label for="v-cap">Capítulo</label><select id="v-cap"></select></div>
+    <div style="align-self:end"><button id="abrir">Abrir</button></div>
+  </div>
+  <div id="ver"></div>
+
+  <footer>Formato <span id="formato"></span>. Os arquivos ficam em <code>public/enriquecimento/aulas/&lt;livro&gt;/&lt;cap&gt;.json</code> no GitHub. Outros sites leem com <code>Biblia.enriquecimento("Dt 30.19", ["aulas"])</code>.</footer>
+</main>
+
+<script src="biblia.js"></script>
+<script src="aulas.js"></script>
+<script>
+(function () {
+  var REPO = "oracaobomdiajesus-art/diretorio-biblia", RAMO = "main";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var base = Biblia.config().base || (location.origin + "/");
+  $("formato").textContent = Aulas.formato;
+
+  // ---------- prompts ----------
+  var prompts = {};
+  ["aula-gemini", "aula-gemini-parte2", "aula-transcricao", "aula-claude"].forEach(function (n) {
+    fetch(base + "prompts/" + n + ".txt").then(function (r) { return r.text(); }).then(function (t) {
+      prompts[n] = t;
+      $("prompts-texto").textContent = ["aula-gemini", "aula-gemini-parte2", "aula-transcricao", "aula-claude"]
+        .filter(function (k) { return prompts[k]; }).map(function (k) { return "===== " + k + " =====\n" + prompts[k]; }).join("\n\n");
+    });
+  });
+  function copiar(texto, botao) {
+    var feito = function () { if (botao) { var o = botao.textContent; botao.textContent = "Copiado!"; setTimeout(function () { botao.textContent = o; }, 1500); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto).then(feito, function () { reserva(texto); feito(); });
+    reserva(texto); feito(); return Promise.resolve();
+  }
+  function reserva(texto) {
+    var t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-prompt]"), function (b) {
+    b.addEventListener("click", function () { copiar(prompts[b.getAttribute("data-prompt")] || "", b); });
+  });
+
+  // ---------- mostrar uma aula ----------
+  function comTempos(texto, video) {
+    var h = esc(texto);
+    if (!Aulas.idVideo(video)) return h;
+    return h.replace(/\(([^()]*)\)/g, function (m, dentro) {
+      if (!Aulas.tempos(m).length) return m;
+      return "(" + dentro.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, function (t) {
+        return '<a class="t" href="' + esc(Aulas.linkTempo(video, t)) + '" target="_blank" rel="noopener">' + t + "</a>";
+      }) + ")";
+    });
+  }
+  function ligas(l) {
+    if (!l) return "";
+    return l.refs.map(function (r) { return '<a class="liga" href="./?ref=' + encodeURIComponent(r) + '" title="Ligado ao versículo">' + esc(Biblia.abreviado(r)) + "</a>"; }).join("") +
+      l.titulos.map(function (x) { return '<span class="liga" title="Ligado ao título">título: ' + esc(x) + "</span>"; }).join("") +
+      l.eventos.map(function (x) { return '<span class="liga" title="Ligado ao evento">evento: ' + esc(x) + "</span>"; }).join("");
+  }
+  // nomes de títulos e eventos do Glossário, para avisar quando uma ligação não bate
+  var nomesGlossario = null;
+  function carregarNomes() {
+    if (!nomesGlossario) nomesGlossario = Promise.all(["titulos", "eventos"].map(function (n) {
+      return fetch(base + "enriquecimento/glossario/" + n + ".json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    })).then(function (l) {
+      var f = function (lista) { var o = {}; lista.forEach(function (x) { o[x.titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()] = 1; }); return o; };
+      return { titulos: f(l[0]), eventos: f(l[1]) };
+    });
+    return nomesGlossario;
+  }
+  function mostrar(a, comAcoes) {
+    var v = a.video, h = [];
+    var tf0 = function (t) { return comTempos(t, v); };
+    // texto + as ligações (versículo, trecho, título, evento) em etiquetas azuis
+    var tf = function (t, it) { return tf0(t) + ligas(it && it.liga); };
+    var li = function (itens, f) { return itens.map(function (x) { return "<li>" + f(x) + "</li>"; }).join(""); };
+    h.push('<div class="aula">');
+    h.push("<h3>" + esc(a.titulo || a.ref) + "</h3>");
+    var meta = [a.titulo !== a.ref ? a.ref : "", a.curso, a.professor, a.data, { gemini: "feito com o Gemini do YouTube", claude: "feito com o agente do Claude", manual: "anotado à mão" }[a.fonte] || (a.fonte ? "feito com " + a.fonte : "")].filter(Boolean);
+    if (v) meta.push('<a href="' + esc(v) + '" target="_blank" rel="noopener">vídeo</a>');
+    h.push('<div class="meta">' + meta.map(function (m) { return m.indexOf("<a ") === 0 ? m : esc(m); }).join(" · ") + "</div>");
+    if (a.tags.length) h.push("<div>" + a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>");
+    if (a.legendas.length) h.push("<h4>Legendas</h4><ul>" + li(a.legendas, function (l) { return "<b>" + esc(l.tag) + "</b>" + (l.significado ? ": " + esc(l.significado) : ""); }) + "</ul>");
+    if (a.topicos.length) h.push("<h4>Tópicos gerais</h4><ul>" + li(a.topicos, function (x) { return tf(x.texto, x); }) + "</ul>");
+    if (a.linhaDoTempo.length) h.push("<h4>Linha do tempo</h4><ol>" + li(a.linhaDoTempo, function (x) { return tf(x.texto, x); }) + "</ol>");
+    if (a.palavras.length) h.push("<h4>Palavras</h4><ul>" + li(a.palavras, function (p) { return (p.termo ? "<b>" + esc(p.termo) + ":</b> " : "") + tf(p.definicao, p); }) + "</ul>");
+    if (a.conexoes.length) h.push("<h4>Referências e conexões</h4><ul>" + li(a.conexoes, function (c) {
+      return c.refs.map(function (r) { return "<b>" + esc(Biblia.abreviado(r)) + "</b>"; }).join(" → ") + (c.refs.length ? ": " : "") + tf(c.nota, c);
+    }) + "</ul>");
+    if (a.duvidas.length) h.push("<h4>Dúvidas</h4><ul>" + li(a.duvidas, function (d) { return "<b>" + esc(d.pergunta) + "</b>" + (d.resposta ? "<br>" + tf(d.resposta) : "") + ligas(d.liga); }) + "</ul>");
+    a.secoes.forEach(function (s) {
+      h.push("<h4>" + esc(s.titulo) + "</h4>" + (s.numerada ? "<ol>" : "<ul>") + li(s.itens, function (x) { return tf(x.texto, x); }) + (s.numerada ? "</ol>" : "</ul>"));
+    });
+    if (a.sermao.length) h.push("<h4>Sermão pastoral</h4>" + a.sermao.map(function (s) { return "<blockquote>" + tf(s.texto, s) + "</blockquote>"; }).join(""));
+    if (a.rascunho) h.push('<h4>Rascunho</h4><blockquote style="border-color:var(--linha)">' + esc(a.rascunho) + "</blockquote>");
+    if (comAcoes) h.push(comAcoes);
+    h.push("</div>");
+    return h.join("");
+  }
+
+  // ---------- converter ----------
+  var convertidas = [];
+  function lerArquivo(a) {
+    return fetch(base + Aulas.caminho(a), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function converter() {
+    var extras = { video: $("video").value.trim(), curso: $("curso").value.trim(), professor: $("professor").value.trim(), fonte: $("fonte").value, data: new Date().toISOString().slice(0, 10) };
+    var r = Aulas.ler($("texto").value, extras);
+    convertidas = r.aulas;
+    var h = [];
+    if (r.avisos.length) h.push('<div class="avisos"><b>Para conferir (' + r.avisos.length + ")</b><ul>" + r.avisos.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>");
+    var tr = $("transcricao").value.trim();
+    if (tr) r.aulas.forEach(function (a) {
+      var fora = Aulas.verificar(a, tr), total = Aulas.citacoes(a).length;
+      h.push(fora.length
+        ? '<div class="avisos ruim"><b>' + esc(a.ref) + ": " + fora.length + " de " + total + " citações não estão na transcrição</b><ul>" + fora.map(function (c) { return "<li>“" + esc(c) + "”</li>"; }).join("") + "</ul></div>"
+        : '<div class="avisos bom"><b>' + esc(a.ref) + ": as " + total + " citações estão na transcrição.</b></div>");
+    });
+    r.aulas.forEach(function (a, i) {
+      h.push(mostrar(a, '<div class="acoes" data-i="' + i + '">' +
+        '<button data-acao="github">Salvar no GitHub</button>' +
+        '<button class="sec" data-acao="baixar">Baixar ' + esc(a.cap) + '.json</button>' +
+        '<button class="sec" data-acao="copiar">Copiar JSON</button>' +
+        '<span class="nota" data-status></span></div>'));
+    });
+    $("saida").innerHTML = h.join("");
+    carregarNomes().then(function (nomes) {
+      var ruins = [];
+      r.aulas.forEach(function (a) {
+        Aulas.ligacoes(a).forEach(function (l) {
+          [["titulos", "título"], ["eventos", "evento"]].forEach(function (p) {
+            l.liga[p[0]].forEach(function (n) {
+              if (!nomes[p[0]][n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()]) ruins.push(a.ref + ": " + p[1] + " \u201c" + n + "\u201d não existe no Glossário");
+            });
+          });
+        });
+      });
+      if (ruins.length) $("saida").insertAdjacentHTML("afterbegin", '<div class="avisos ruim"><b>Ligações sem destino</b><ul>' + ruins.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>");
+    });
+  }
+  // a lista do capítulo já com esta aula (mantém as outras aulas do mesmo capítulo)
+  function arquivoFinal(a) {
+    return lerArquivo(a).then(function (antes) {
+      return { existe: !!antes, json: JSON.stringify(Aulas.mesclar(antes || [], a), null, 1) + "\n" };
+    });
+  }
+  $("saida").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-acao]");
+    if (!b) return;
+    var caixa = b.parentNode, a = convertidas[+caixa.getAttribute("data-i")], st = caixa.querySelector("[data-status]");
+    if (!a.livro) { st.innerHTML = '<span class="erro">Falta a linha CAPÍTULO: Livro N.</span>'; return; }
+    arquivoFinal(a).then(function (f) {
+      var acao = b.getAttribute("data-acao"), cam = "public/" + Aulas.caminho(a);
+      if (acao === "copiar") return copiar(f.json, b);
+      if (acao === "baixar") {
+        var url = URL.createObjectURL(new Blob([f.json], { type: "application/json" }));
+        var l = document.createElement("a"); l.href = url; l.download = a.cap + ".json"; document.body.appendChild(l); l.click(); l.remove();
+        st.textContent = "Coloque o arquivo em " + cam + " no GitHub.";
+        return;
+      }
+      copiar(f.json).then(function () {
+        var url = f.existe
+          ? "https://github.com/" + REPO + "/edit/" + RAMO + "/" + cam
+          : "https://github.com/" + REPO + "/new/" + RAMO + "?filename=" + encodeURIComponent(cam) +
+            (f.json.length < 6000 ? "&value=" + encodeURIComponent(f.json) : "");
+        window.open(url, "_blank", "noopener");
+        st.innerHTML = f.existe
+          ? "O capítulo já tinha aulas. O JSON completo (com as antigas) foi copiado: no GitHub, apague tudo, cole e clique em <i>Commit changes</i>."
+          : "O JSON foi copiado. No GitHub, confira (ou cole) o conteúdo e clique em <i>Commit changes</i>. Em 1 ou 2 minutos aparece aqui.";
+      });
+    });
+  });
+  $("converter").addEventListener("click", converter);
+  $("limpar").addEventListener("click", function () { $("texto").value = ""; $("transcricao").value = ""; $("saida").innerHTML = ""; });
+
+  // ---------- ver ----------
+  var livros = Biblia.livros();
+  $("v-livro").innerHTML = livros.map(function (l) { return '<option value="' + l.slug + '">' + esc(l.nome) + "</option>"; }).join("");
+  function caps() {
+    var l = Biblia.livro($("v-livro").value), o = "";
+    for (var i = 1; i <= l.capitulos; i++) o += "<option>" + i + "</option>";
+    $("v-cap").innerHTML = o;
+  }
+  $("v-livro").addEventListener("change", caps);
+  $("v-livro").value = "dt"; caps(); $("v-cap").value = "30";
+  var vistas = [];
+  function abrir(livro, cap) {
+    if (livro) { $("v-livro").value = livro; caps(); $("v-cap").value = String(cap); }
+    var ref = $("v-livro").value + " " + $("v-cap").value;
+    $("ver").innerHTML = '<p class="nota">Carregando…</p>';
+    Biblia.enriquecimento(ref, ["aulas"]).then(function (e) {
+      vistas = e.aulas;
+      $("ver").innerHTML = e.aulas.length
+        ? e.aulas.map(function (a, i) { return mostrar(a, '<div class="acoes"><button class="sec" data-editar="' + i + '">Editar</button></div>'); }).join("")
+        : '<p class="nota">Ainda não há aulas para ' + esc(Biblia.rotulo(ref)) + ".</p>";
+      return Biblia.enriquecimento(ref, ["aulasLigadas"]).then(function (l) {
+        var de = l.aulasLigadas.filter(function (x) { return x.aulaChave !== Biblia.chave(ref); });
+        if (de.length) $("ver").insertAdjacentHTML("beforeend", '<div class="aula"><h4 style="margin-top:0">Notas de outras aulas ligadas a ' + esc(Biblia.rotulo(ref)) + "</h4><ul>" +
+          de.map(function (x) { return "<li>" + esc(x.texto) + ' <a class="liga" href="?ref=' + encodeURIComponent(x.aulaChave) + '">' + esc(x.aulaRef + " · " + x.secao) + "</a></li>"; }).join("") + "</ul></div>");
+      });
+    }).catch(function (err) { $("ver").innerHTML = '<p class="erro">' + esc(err.message) + "</p>"; });
+  }
+  $("abrir").addEventListener("click", function () { abrir(); });
+  $("ver").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-editar]");
+    if (!b) return;
+    var a = vistas[+b.getAttribute("data-editar")];
+    $("texto").value = Aulas.escrever(a);
+    $("video").value = a.video || ""; $("curso").value = a.curso || ""; $("professor").value = a.professor || "";
+    if (a.fonte) $("fonte").value = a.fonte;
+    converter();
+    $("texto").scrollIntoView({ behavior: "smooth" });
+  });
+  fetch(base + "enriquecimento/aulas/index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+    $("indice").innerHTML = lista.length ? lista.map(function (x) {
+      return '<button data-l="' + esc(x.livro) + '" data-c="' + x.cap + '" title="' + esc(x.titulo) + '">' + esc(Biblia.abreviado(x.chave)) + (x.curso ? " · " + esc(x.curso) : "") + "</button>";
+    }).join("") : '<span class="nota">Nenhuma aula guardada ainda.</span>';
+  });
+  $("indice").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-l]");
+    if (b) abrir(b.getAttribute("data-l"), +b.getAttribute("data-c"));
+  });
+  var q = new URLSearchParams(location.search).get("ref"), r0 = q && Biblia.lerRef(q);
+  if (r0) abrir(r0.livro, r0.cap); else abrir();
+})();
+</script>
+</body>
+</html>

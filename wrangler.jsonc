@@ -1,5 +1,10 @@
 {
   "name": "diretorio-biblia",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  // Antes de publicar, refaz o índice das aulas e as ligações (ancoras.json),
+  // para que uma aula salva pelo GitHub já apareça em tudo.
+  "build": { "command": "node ferramentas/aulas.mjs indice" },
+  // Necessário para os builds de teste dos outros branches (`npx wrangler preview`)
+  "previews": {}
 }

@@ -1,0 +1,116 @@
+[
+ {
+  "formato": "aula-1",
+  "id": "dt-29-curso-biblico-padre-juarez",
+  "chave": "dt 29",
+  "livro": "dt",
+  "cap": 29,
+  "ref": "Deuteronômio 29",
+  "intervalos": [
+   [
+    "dt",
+    29,
+    null,
+    29,
+    null
+   ]
+  ],
+  "titulo": "A renovação da Aliança e a responsabilidade humana",
+  "video": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
+  "data": "",
+  "fonte": "manual",
+  "legendas": [],
+  "tags": [],
+  "topicos": [
+   {
+    "texto": "\"Renovação da Aliança\" (0:11-0:35)",
+    "tempos": [
+     "0:11-0:35"
+    ]
+   },
+   {
+    "texto": "\"O que está oculto pertence ao Senhor nosso Deus; o que foi revelado é para nós\" (16:05-17:48)",
+    "tempos": [
+     "16:05-17:48"
+    ]
+   }
+  ],
+  "linhaDoTempo": [],
+  "palavras": [
+   {
+    "termo": "Renovação da Aliança",
+    "definicao": "\"Segunda aliança\" além daquela \"Aliança do Sinai\" (0:29-0:35), \"proposto a eles fazer uma renovação daquela aliança\" na \"planície de Moabe\" (0:20-0:27).",
+    "tempos": [
+     "0:29-0:35",
+     "0:20-0:27"
+    ]
+   }
+  ],
+  "conexoes": [],
+  "duvidas": [],
+  "secoes": [
+   {
+    "titulo": "#evolução da aliança #topicos #linha do tempo",
+    "tags": [
+     "#evolução da aliança",
+     "#topicos",
+     "#linha do tempo"
+    ],
+    "numerada": true,
+    "itens": [
+     {
+      "texto": "Aliança do Sinai: \"Aliança que tinha sido feita com ele no Sinai\" (1:13-1:16).",
+      "tempos": [
+       "1:13-1:16"
+      ]
+     },
+     {
+      "texto": "Aliança de Moabe: \"Renovação da Aliança\" proposta \"na planície de Moabe\" (0:11-0:23).",
+      "tempos": [
+       "0:11-0:23"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "#sentidos #propósito #topicos",
+    "tags": [
+     "#sentidos",
+     "#propósito",
+     "#topicos"
+    ],
+    "numerada": true,
+    "itens": [
+     {
+      "texto": "\"Não se trata de somente fazer ver, fazer ouvir\", mas \"mudar o coração\" (11:05-11:44).",
+      "tempos": [
+       "11:05-11:44"
+      ]
+     },
+     {
+      "texto": "\"Reconhecer tudo que Deus fez\", \"obedecer a Deus\" e \"mudar o coração\" (12:05-12:34).",
+      "tempos": [
+       "12:05-12:34"
+      ]
+     }
+    ]
+   }
+  ],
+  "sermao": [
+   {
+    "texto": "\"O que está oculto pertence ao Senhor nosso Deus; o que foi revelado é para nós\" (16:05-16:22). \"Nós já conhecemos\" \"o que é verdadeiro\", \"o que é justo\", \"o que é bom\", \"o que é honesto\"; \"somos responsáveis\" (17:52-18:28). \"Se a gente conhece o que é bom, o que é justo, o que é verdadeiro\", \"passamos a ser devedores na verdade, na justiça, do bem e da paz\" (17:52-18:08).",
+    "tempos": [
+     "16:05-16:22",
+     "17:52-18:28",
+     "17:52-18:08"
+    ]
+   }
+  ],
+  "rascunho": "",
+  "avisos": [
+   "falta o link do vídeo (sem ele os minutos não viram link)"
+  ]
+ }
+]

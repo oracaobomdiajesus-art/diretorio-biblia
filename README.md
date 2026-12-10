@@ -12,6 +12,7 @@ A Bíblia que os outros projetos consultam (Glossário Bíblico, Bíblia Poliglo
 | `public/dados/livros.json` | Os 66 livros: chave, nome, abreviação, código USFM, nome em inglês, grupo, versículos por capítulo |
 | `public/biblia.js` | Script que os outros sites incluem para pedir versículos |
 | `public/index.html` | Página de teste |
+| `public/aulas.html`, `public/aulas.js` | Aulas em vídeo: prompts, colar, conferir, salvar e ver |
 | `public/_headers` | Libera a leitura por outros sites (CORS) |
 | `fontes/biblia-almeida.js` | Fonte original do texto (a mesma do Glossário) |
 | `ferramentas/` | Tabela de livros, código do `biblia.js`, gerador e testes |
@@ -67,6 +68,58 @@ Formato de `links.json`:
 
 `Biblia.enriquecimento("Rm 8.28")` devolve tudo o que toca esse versículo, camada por camada.
 
+## Aulas em vídeo
+
+Anotações de aulas de Bíblia do YouTube, uma lista por capítulo em `public/enriquecimento/aulas/<livro>/<cap>.json`
+(ex.: `/enriquecimento/aulas/dt/30.json`). A página `aulas.html` faz o fluxo todo:
+
+1. **Pegar as anotações.** Copie o prompt e cole no *Perguntar* (Gemini) do vídeo no YouTube, ou no Claude junto com a transcrição.
+   Os prompts ficam em `public/prompts/` (`aula-gemini.txt`, `aula-gemini-parte2.txt`, `aula-transcricao.txt`, `aula-claude.txt`).
+2. **Colar e conferir.** Cole o texto, o link do vídeo e o curso, e clique em *Converter*. A página avisa o que fura a regra 1
+   (trecho sem aspas ou sem minuto) e, se você colar a transcrição, mostra as citações que não estão nela.
+3. **Salvar.** *Salvar no GitHub* copia o JSON e abre o arquivo certo no GitHub; é só clicar em *Commit changes*.
+   Se o capítulo já tinha aulas, o JSON copiado já traz as antigas junto.
+
+O texto que o Gemini e o Claude devolvem segue o **formato aula** (`aulas.js` lê e escreve esse formato):
+
+```
+CAPÍTULO: Deuteronômio 30
+TÍTULO: Bênçãos e maldições, a vida e a morte
+VÍDEO: https://www.youtube.com/watch?v=...
+CURSO: ...
+
+LEGENDAS            • #Tag: significado
+TAGS                • #Biblia
+TÓPICOS GERAIS      • Rótulo curto: "trecho dito no vídeo" (0:41-1:00).
+LINHA DO TEMPO      1) "trecho" (0:20-0:27);
+PALAVRAS            • Termo: "definição dita no vídeo" (16:15-16:22).
+CONEXÕES            • Dt 32.35 → Rm 12.19: "trecho" (9:36-9:42).
+DÚVIDAS             • Pergunta: ...   (linha de baixo) Resposta: ...
+SEÇÃO: #tema #descricao literal   1) Parte (3:55-4:51) + linhas com os trechos
+SERMÃO PASTORAL     "exortação final" (10:14-10:22).
+RASCUNHO            texto livre
+```
+
+Cada aula vira um JSON com `id`, `chave` (`"dt 30"`), `intervalos`, `titulo`, `video`, `curso`, `professor`, `data`, `fonte`,
+`legendas`, `tags`, `topicos`, `linhaDoTempo`, `palavras`, `conexoes`, `duvidas`, `secoes`, `sermao`, `rascunho` e `avisos`.
+Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00"]`).
+
+**Ligações.** No fim de qualquer item, colchetes ligam a nota a uma parte da Bíblia:
+`[Dt 30.19]` (versículo), `[Dt 30.15-20]` (trecho), `[Dt 30]` (capítulo), `[título: A vida ou a morte]`, `[evento: Voltar ao Senhor]`,
+ou vários juntos: `[Dt 30.19; título: A vida ou a morte]`. Títulos e eventos usam o nome exato do Glossário.
+O item guarda isso em `liga` (`refs`, `intervalos`, `titulos`, `eventos`). `ferramentas/aulas.mjs indice` junta todas as ligações
+em `enriquecimento/aulas/ancoras.json` (títulos e eventos ganham os versículos deles), e
+`Biblia.enriquecimento("Rm 12.19", ["aulasLigadas"])` acha as notas de qualquer aula ligadas àquele versículo.
+O índice e as ligações são refeitos sozinhos a cada publicação no Cloudflare (`build.command` no `wrangler.jsonc`).
+
+Transcrição com minutos: notebook do Colab `ferramentas/colab/transcricao-aula.ipynb` (cópia no Drive, pasta Diretório-Biblia).
+Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude,
+já com o texto do capítulo e os títulos e eventos dele, para o agente fazer as ligações.
+
+`Biblia.enriquecimento("Dt 30.19", ["aulas"])` devolve as aulas do capítulo. Pelo terminal:
+`node ferramentas/aulas.mjs importar fontes/aulas/arquivo.txt --curso "..." --video URL`.
+As primeiras aulas (Deuteronômio 26 a 33) vieram de `fontes/aulas/deuteronomio-26-33.txt`.
+
 ## Usar em outro site
 
 ```html
@@ -86,7 +139,7 @@ Formato de `links.json`:
   Biblia.abreviado("Romanos 8.28");// "Rm 8.28"
   Biblia.chaves("Rm 8.28-30");     // ["rm 8.28", "rm 8.29", "rm 8.30"]
   Biblia.enriquecimento("Rm 8.28").then(function (e) {
-    e.titulos; e.eventos; e.anotacoes; e.tags; e.filmes; e.imagens; e.links;
+    e.titulos; e.eventos; e.anotacoes; e.tags; e.filmes; e.imagens; e.links; e.aulas; e.aulasLigadas;
   });
 </script>
 ```
@@ -112,6 +165,7 @@ https://diretorio-biblia.oracaobomdiajesus.workers.dev
 
 No painel do Cloudflare: **Workers & Pages → Create → Import a repository → diretorio-biblia**.
 Não precisa de comando de build; o `wrangler.jsonc` já diz que a pasta publicada é `public/`.
+O branch de produção (Settings → Build → Branch control) tem que ser `main`. Os outros branches viram só versões de teste (`npx wrangler preview`, que precisa do bloco `"previews": {}` no `wrangler.jsonc`).
 
 ## Próximos passos
 

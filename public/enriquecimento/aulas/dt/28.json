@@ -1,0 +1,120 @@
+[
+ {
+  "formato": "aula-1",
+  "id": "dt-28-curso-biblico-padre-juarez",
+  "chave": "dt 28",
+  "livro": "dt",
+  "cap": 28,
+  "ref": "Deuteronômio 28",
+  "intervalos": [
+   [
+    "dt",
+    28,
+    null,
+    28,
+    null
+   ]
+  ],
+  "titulo": "Bênçãos e maldições",
+  "video": "",
+  "curso": "Curso Bíblico Padre Juarez",
+  "professor": "Padre Juarez",
+  "data": "",
+  "fonte": "manual",
+  "legendas": [],
+  "tags": [],
+  "topicos": [],
+  "linhaDoTempo": [],
+  "palavras": [],
+  "conexoes": [],
+  "duvidas": [],
+  "secoes": [
+   {
+    "titulo": "#costumes dos judeus",
+    "tags": [
+     "#costumes dos judeus"
+    ],
+    "numerada": false,
+    "itens": [
+     {
+      "texto": "#crenca dos judeus: #felicidade família, casa e vinha são três elementos que representam a felicidade.",
+      "tempos": []
+     },
+     {
+      "texto": "#regra dos judeus: O homem que acabasse de casar, ou adquiri uma casa ou adquirir uma vinha, ficava um ano dispensado da guerra para usufruir da felicidade de sua nova aquisição.",
+      "tempos": []
+     }
+    ]
+   },
+   {
+    "titulo": "#evolução da aliança #topicos #linha do tempo",
+    "tags": [
+     "#evolução da aliança",
+     "#topicos",
+     "#linha do tempo"
+    ],
+    "numerada": true,
+    "itens": [
+     {
+      "texto": "Aliança do Sinai: A primeira aliança selada com o povo escolhido (33:14).",
+      "tempos": [
+       "33:14"
+      ]
+     },
+     {
+      "texto": "Aliança de Moabe: A segunda aliança estabelecida na planície de Moabe, antes da entrada na Terra Prometida (32:47 - 33:06).",
+      "tempos": [
+       "32:47-33:06"
+      ]
+     },
+     {
+      "texto": "Nova e Eterna Aliança: A aliança definitiva selada pelo sangue de Jesus no Calvário (33:14 - 33:28).",
+      "tempos": [
+       "33:14-33:28"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "#alianca #caracteristicas #topicos",
+    "tags": [
+     "#alianca",
+     "#caracteristicas",
+     "#topicos"
+    ],
+    "numerada": true,
+    "itens": [
+     {
+      "texto": "Universalidade: Diferente das alianças anteriores, esta se estende a todos, conforme as palavras do vídeo: \"não mais com o povo, mas com todo o mundo todo, com todos\" (33:31 - 33:41).",
+      "tempos": [
+       "33:31-33:41"
+      ]
+     },
+     {
+      "texto": "Renovação contínua: A aliança não é um evento encerrado, sendo atualizada e renovada a cada celebração da missa (34:57).",
+      "tempos": [
+       "34:57"
+      ]
+     }
+    ]
+   }
+  ],
+  "sermao": [
+   {
+    "texto": "\"Deus faz uma aliança, e não mais com o povo, mas com todo o mundo todo, com todos.\" (33:31 - 33:41).",
+    "tempos": [
+     "33:31-33:41"
+    ]
+   },
+   {
+    "texto": "Em síntese, a trajetória da salvação revela a transição de alianças locais para uma Nova e Eterna Aliança universal. Esta união, selada pelo sacrifício de Jesus como o novo Moisés, transcende fronteiras e tempos, concretizando-se e renovando-se continuamente na Eucaristia para a remissão de todos.",
+    "tempos": []
+   }
+  ],
+  "rascunho": "",
+  "avisos": [
+   "falta o link do vídeo (sem ele os minutos não viram link)",
+   "Sermão sem minuto: Em síntese, a trajetória da salvação revela a transição de alianças…"
+  ]
+ }
+]
