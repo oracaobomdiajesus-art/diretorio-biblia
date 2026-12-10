@@ -29,14 +29,48 @@
    {
     "termo": "Arameu",
     "definicao": "descendente de Abraão (Abraão nasceu em Arã)",
-    "tempos": []
+    "tempos": [],
+    "liga": {
+     "refs": [
+      "dt 26.5"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       26,
+       5,
+       26,
+       5
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "termo": "Dízimo trienal",
     "definicao": "Diferente do dízimo anual, que deveria ser levado ao Santuário Central, no terceiro ano, a pessoa deveria separar 10% de toda a sua produção e distribuí-la localmente entre os necessitados: o órfão, a viúva, o estrangeiro e o levita que vivia na sua terra (18:08-19:08).",
     "tempos": [
      "18:08-19:08"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "dt 26.12-13"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       26,
+       12,
+       26,
+       13
+      ]
+     ],
+     "titulos": [
+      "Os dízimos"
+     ],
+     "eventos": []
+    }
    }
   ],
   "conexoes": [
@@ -53,7 +87,23 @@
   "sermao": [
    {
     "texto": "As vezes nos quebramos promessas, mas Deus não quebra promessas e ele prometeu ser o seu Deus.",
-    "tempos": []
+    "tempos": [],
+    "liga": {
+     "refs": [
+      "dt 26.17-18"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       26,
+       17,
+       26,
+       18
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "",

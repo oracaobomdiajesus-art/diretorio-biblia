@@ -5,7 +5,7 @@
 //       (se o capítulo já tem uma aula com o mesmo id, ela é trocada; as outras ficam).
 //   node ferramentas/aulas.mjs indice
 //       Refaz public/enriquecimento/aulas/index.json (lista de todas as aulas) e ancoras.json (notas ligadas a
-//       versículos, trechos, títulos e eventos). O construir.mjs e o build do Cloudflare (wrangler.jsonc) já chamam isto.
+//       versículos, trechos, títulos e eventos) e biblioteca.json (legendas e tags). O construir.mjs e o build do Cloudflare (wrangler.jsonc) já chamam isto.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -36,7 +36,44 @@ export function indice() {
   fs.mkdirSync(PASTA, { recursive: true });
   fs.writeFileSync(path.join(PASTA, "index.json"), JSON.stringify(lista, null, 1) + "\n");
   ancoras();
+  biblioteca();
   return lista;
+}
+
+// Biblioteca de legendas e tags: a base (fontes/aulas/biblioteca-tags.json) + as tags de todas as aulas
+// + as etiquetas das anotações do Glossário. Cresce sozinha: tag nova numa aula salva entra no próximo build.
+// Também atualiza a lista no fim dos prompts, para o Gemini e o Claude usarem as mesmas grafias.
+const MARCA = "=== BIBLIOTECA DE TAGS ===", FIM = "=== FIM DA BIBLIOTECA ===";
+export function biblioteca() {
+  const bf = path.join(RAIZ, "fontes/aulas/biblioteca-tags.json");
+  const base = fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, "utf8")).tags : {};
+  const fontes = [];
+  if (fs.existsSync(PASTA)) {
+    for (const livro of fs.readdirSync(PASTA).sort()) {
+      const dir = path.join(PASTA, livro);
+      if (!fs.statSync(dir).isDirectory()) continue;
+      for (const f of fs.readdirSync(dir).filter((f) => /^\d+\.json$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b))) {
+        for (const a of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))) fontes.push({ id: a.id, chave: a.chave, ref: a.ref, origem: "aulas", tags: Aulas.tagsDe(a) });
+      }
+    }
+  }
+  for (const n of lerGlossario("anotacoes")) {
+    fontes.push({ id: "", ref: (n.ref || []).join("; "), origem: "glossário", tags: (n.etiquetas || []).map((t) => ({ tag: t, onde: "tags" })) });
+  }
+  const bib = Aulas.biblioteca(base, fontes);
+  fs.mkdirSync(PASTA, { recursive: true });
+  fs.writeFileSync(path.join(PASTA, "biblioteca.json"), JSON.stringify(bib, null, 1) + "\n");
+  const lista = Aulas.bibliotecaTexto(bib);
+  const bloco = `${MARCA}\n(Tags genéricas já usadas. Use estas grafias. Se precisar de outra, crie em LEGENDAS com o significado: ela entra na biblioteca quando a aula for salva.)\n${lista}\n${FIM}`;
+  const pp = path.join(PUB, "prompts");
+  for (const f of fs.existsSync(pp) ? fs.readdirSync(pp).filter((f) => f.endsWith(".txt")) : []) {
+    const arq = path.join(pp, f), txt = fs.readFileSync(arq, "utf8");
+    const i = txt.indexOf(MARCA), j = txt.indexOf(FIM, i);
+    if (i < 0 || j < 0) continue;
+    const novo = txt.slice(0, i) + bloco + txt.slice(j + FIM.length);
+    if (novo !== txt) fs.writeFileSync(arq, novo);
+  }
+  return bib;
 }
 
 // Cada nota ligada a um versículo, trecho, título ou evento vira uma âncora em ancoras.json.

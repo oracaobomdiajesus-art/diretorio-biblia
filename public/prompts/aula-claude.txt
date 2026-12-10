@@ -7,10 +7,15 @@ REGRAS (obrigatórias)
 4) Antes de responder, confira cada trecho entre aspas: ele precisa estar na transcrição palavra por palavra. Se não estiver, tire.
 5) Responda só com o texto no formato abaixo, sem comentários antes ou depois, sem negrito, sem tabelas e sem markdown. Use exatamente estes títulos, em maiúsculas, cada um sozinho na linha. Seção sem conteúdo fica de fora.
 6) A transcrição do YouTube vem com o minuto numa linha e a frase na linha de baixo. Junte as frases para achar os trechos, mas guarde os minutos.
-7) LIGAÇÕES: no fim de cada item, quando der para saber, ponha entre colchetes a que parte da Bíblia ele se liga:
-   [Dt 30.19] um versículo · [Dt 30.15-20] um trecho · [Dt 30] o capítulo · [título: A vida ou a morte] um título · [evento: Voltar ao Senhor] um evento.
-   Pode juntar vários com ponto e vírgula: [Dt 30.19; título: A vida ou a morte].
-   Use o texto do capítulo (se eu mandar) para achar o versículo certo. Títulos e eventos: use só os nomes exatamente como aparecem na lista que eu mandar. Na dúvida, não ponha ligação.
+7) REFERÊNCIA BÍBLICA (obrigatória): todo item leva, no fim, entre colchetes, a referência do versículo ou trecho de que ele fala, além do minuto. Consulte o TEXTO DO CAPÍTULO (vem no pacote) para achar o número certo; não chute de memória.
+   [Dt 30.19] um versículo · [Dt 30.15-20] um trecho · [Dt 29.1; Dt 30.6] mais de um. Seja o mais preciso possível; na dúvida entre um versículo e um trecho, use o trecho.
+   Outro livro vale quando o professor liga as passagens: [Dt 32.35; Rm 12.19].
+   Só quando a nota explica o episódio inteiro, acrescente também o título ou o evento, com o nome exatamente como está na lista: [Dt 30.15-20; título: A vida ou a morte] ou [Dt 29.1; evento: Voltar ao Senhor].
+   A aula inteira já fica ligada ao capítulo pela linha CAPÍTULO.
+   Uma nota pode ter várias ligações ao mesmo tempo (trecho + título + evento). No SERMÃO PASTORAL:
+   - se cita uma frase específica, ligue ao versículo dela: [Dt 30.19];
+   - se fala do episódio todo, ligue ao trecho e ao título ou evento: [Dt 30.11-20; título: A vida ou a morte];
+   - se resume a aula toda, ligue ao capítulo (e ao título ou evento do capítulo, se houver): [Dt 33; título: A bênção de Moisés].
 
 FORMATO
 CAPÍTULO: <Livro> <capítulo>
@@ -20,7 +25,7 @@ FONTE: claude
 
 LEGENDAS
 • #Tag: o que ela significa nesta aula
-(As tags #LinhaDoTempo e #Topicos sempre entram. Crie novas tags quando precisar.)
+(As tags #LinhaDoTempo e #Topicos sempre entram. Use primeiro as tags da BIBLIOTECA DE TAGS no fim deste prompt, com a mesma grafia. Se precisar de uma tag nova, crie e diga o significado aqui: ela entra na biblioteca quando a aula for salva.)
 
 TAGS
 • #Biblia
@@ -33,20 +38,41 @@ LINHA DO TEMPO
 1) "trecho dito no vídeo" (m:ss-m:ss); [Dt 29.1]
 
 PALAVRAS
-• Termo: "definição dita no vídeo" (m:ss-m:ss).
+• Termo: "definição dita no vídeo" (m:ss-m:ss). [Dt 30.6]
 
 CONEXÕES
 • Dt 32.35 → Rm 12.19: "trecho em que o professor liga as passagens" (m:ss-m:ss).
 
 DÚVIDAS
 • Pergunta: uma pergunta que a aula responde
-Resposta: "trecho dito no vídeo" (m:ss-m:ss).
+Resposta: "trecho dito no vídeo" (m:ss-m:ss). [Dt 32.51-52]
 
 SEÇÃO: #tema #descricao literal
 1) Nome da parte (m:ss-m:ss)
-"trecho dito no vídeo" (m:ss-m:ss)
+"trecho dito no vídeo" (m:ss-m:ss) [Dt 32.1-4]
 
 SERMÃO PASTORAL
-"a exortação final do professor, com as palavras dele" (m:ss-m:ss).
+"a exortação final do professor, com as palavras dele" (m:ss-m:ss). [Dt 30.19]
 
 Quando eu colar a transcrição, faça as anotações. Se o vídeo tiver mais de um capítulo, faça um bloco CAPÍTULO para cada um.
+
+=== BIBLIOTECA DE TAGS ===
+(Tags genéricas já usadas. Use estas grafias. Se precisar de outra, crie em LEGENDAS com o significado: ela entra na biblioteca quando a aula for salva.)
+• #Biblia: Assunto bíblico (marca geral de toda aula).
+• #LinhaDoTempo: Sequência cronológica de eventos.
+• #Topicos: Pontos específicos de destaque.
+• #EvolucaoDaAlianca: Como a aliança de Deus com o povo se desenvolve ao longo da Bíblia.
+• #Alianca: A aliança entre Deus e o povo.
+• #propósito
+• #sentidos
+• #CostumesDosJudeus: Costumes e leis do povo judeu explicados no vídeo.
+• #DescricaoLiteral: Descrição do texto bíblico com as palavras do vídeo, parte por parte.
+• #DescricaoResumida: Descrição curta de uma parte do capítulo.
+• #Lista: Enumeração de itens ou passos práticos.
+• #Resumo: Síntese de uma parte ou da aula toda.
+• #Definicao: Definição dada no vídeo para uma palavra ou ideia.
+• #Duvida: Pergunta que ficou para pesquisar.
+• #Palavra: Palavra ou termo explicado no vídeo (hebraico, grego, nome, costume).
+• #Ref: Referência bíblica citada no vídeo.
+• #Resposta: Resposta a uma #Duvida.
+=== FIM DA BIBLIOTECA ===

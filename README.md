@@ -104,6 +104,13 @@ Cada aula vira um JSON com `id`, `chave` (`"dt 30"`), `intervalos`, `titulo`, `v
 `legendas`, `tags`, `topicos`, `linhaDoTempo`, `palavras`, `conexoes`, `duvidas`, `secoes`, `sermao`, `rascunho` e `avisos`.
 Os itens guardam o texto como foi escrito e os minutos em `tempos` (`["0:41-1:00"]`).
 
+**Referência bíblica em toda nota.** Regra da Alana: além do minuto, toda nota leva a referência do versículo ou trecho,
+conferida no texto da Bíblia (a página avisa "Sem referência bíblica"). A aula inteira fica ligada ao capítulo; cada nota, ao versículo
+ou trecho mais preciso (na dúvida, o trecho); só a nota que explica o episódio inteiro ganha também título ou evento.
+Uma nota pode ter várias ligações ao mesmo tempo. Sermão pastoral: frase específica → o versículo dela; episódio todo → trecho + título
+ou evento; resumo da aula toda → o capítulo (e o título ou evento do capítulo).
+Atenção: as referências seguem a numeração da Almeida. Em Bíblias católicas, Dt 28.69 é o Dt 29.1 da Almeida, e Dt 29.1-28 é o Dt 29.2-29.
+
 **Ligações.** No fim de qualquer item, colchetes ligam a nota a uma parte da Bíblia:
 `[Dt 30.19]` (versículo), `[Dt 30.15-20]` (trecho), `[Dt 30]` (capítulo), `[título: A vida ou a morte]`, `[evento: Voltar ao Senhor]`,
 ou vários juntos: `[Dt 30.19; título: A vida ou a morte]`. Títulos e eventos usam o nome exato do Glossário.
@@ -111,6 +118,14 @@ O item guarda isso em `liga` (`refs`, `intervalos`, `titulos`, `eventos`). `ferr
 em `enriquecimento/aulas/ancoras.json` (títulos e eventos ganham os versículos deles), e
 `Biblia.enriquecimento("Rm 12.19", ["aulasLigadas"])` acha as notas de qualquer aula ligadas àquele versículo.
 O índice e as ligações são refeitos sozinhos a cada publicação no Cloudflare (`build.command` no `wrangler.jsonc`).
+
+**Biblioteca de legendas e tags.** `enriquecimento/aulas/biblioteca.json` junta as tags de todas as aulas (legendas, TAGS e as # das
+seções) e as etiquetas das anotações do Glossário, com significado, grafias diferentes (`#Alianca`, `#alianca`), aulas onde aparece e
+tipo: **genérica** (serve para qualquer aula: marcada na base ou usada em 2 aulas ou mais) ou **específica**. Ela cresce sozinha: tag nova
+numa aula salva entra no próximo build. A base editável é `fontes/aulas/biblioteca-tags.json` (significado oficial, tipo e `inclui`
+para juntar grafias). O build também reescreve a lista das genéricas nos prompts, entre `=== BIBLIOTECA DE TAGS ===` e
+`=== FIM DA BIBLIOTECA ===`, para o Gemini e o Claude usarem as mesmas grafias e criarem tags novas só em LEGENDAS, com o significado.
+A página de aulas mostra a biblioteca (com busca) e, ao converter, avisa tag com outra grafia e tag nova.
 
 Transcrição com minutos: notebook do Colab `ferramentas/colab/transcricao-aula.ipynb` (cópia no Drive, pasta Diretório-Biblia).
 Ele pega a legenda do YouTube (ou usa o Whisper), recorta o trecho do capítulo e monta o pacote para o agente do Claude,

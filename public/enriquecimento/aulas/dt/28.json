@@ -38,11 +38,51 @@
     "itens": [
      {
       "texto": "#crenca dos judeus: #felicidade família, casa e vinha são três elementos que representam a felicidade.",
-      "tempos": []
+      "tempos": [],
+      "liga": {
+       "refs": [
+        "dt 28.30"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         28,
+         30,
+         28,
+         30
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "#regra dos judeus: O homem que acabasse de casar, ou adquiri uma casa ou adquirir uma vinha, ficava um ano dispensado da guerra para usufruir da felicidade de sua nova aquisição.",
-      "tempos": []
+      "tempos": [],
+      "liga": {
+       "refs": [
+        "dt 20.5-7",
+        "dt 24.5"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         20,
+         5,
+         20,
+         7
+        ],
+        [
+         "dt",
+         24,
+         5,
+         24,
+         5
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    },
@@ -59,19 +99,67 @@
       "texto": "Aliança do Sinai: A primeira aliança selada com o povo escolhido (33:14).",
       "tempos": [
        "33:14"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.1"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         1,
+         29,
+         1
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Aliança de Moabe: A segunda aliança estabelecida na planície de Moabe, antes da entrada na Terra Prometida (32:47 - 33:06).",
       "tempos": [
        "32:47-33:06"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "dt 29.1"
+       ],
+       "intervalos": [
+        [
+         "dt",
+         29,
+         1,
+         29,
+         1
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Nova e Eterna Aliança: A aliança definitiva selada pelo sangue de Jesus no Calvário (33:14 - 33:28).",
       "tempos": [
        "33:14-33:28"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "lc 22.20"
+       ],
+       "intervalos": [
+        [
+         "lc",
+         22,
+         20,
+         22,
+         20
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    },
@@ -88,13 +176,45 @@
       "texto": "Universalidade: Diferente das alianças anteriores, esta se estende a todos, conforme as palavras do vídeo: \"não mais com o povo, mas com todo o mundo todo, com todos\" (33:31 - 33:41).",
       "tempos": [
        "33:31-33:41"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "lc 22.20"
+       ],
+       "intervalos": [
+        [
+         "lc",
+         22,
+         20,
+         22,
+         20
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      },
      {
       "texto": "Renovação contínua: A aliança não é um evento encerrado, sendo atualizada e renovada a cada celebração da missa (34:57).",
       "tempos": [
        "34:57"
-      ]
+      ],
+      "liga": {
+       "refs": [
+        "1co 11.25-26"
+       ],
+       "intervalos": [
+        [
+         "1co",
+         11,
+         25,
+         11,
+         26
+        ]
+       ],
+       "titulos": [],
+       "eventos": []
+      }
      }
     ]
    }
@@ -104,11 +224,51 @@
     "texto": "\"Deus faz uma aliança, e não mais com o povo, mas com todo o mundo todo, com todos.\" (33:31 - 33:41).",
     "tempos": [
      "33:31-33:41"
-    ]
+    ],
+    "liga": {
+     "refs": [
+      "lc 22.20"
+     ],
+     "intervalos": [
+      [
+       "lc",
+       22,
+       20,
+       22,
+       20
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    },
    {
     "texto": "Em síntese, a trajetória da salvação revela a transição de alianças locais para uma Nova e Eterna Aliança universal. Esta união, selada pelo sacrifício de Jesus como o novo Moisés, transcende fronteiras e tempos, concretizando-se e renovando-se continuamente na Eucaristia para a remissão de todos.",
-    "tempos": []
+    "tempos": [],
+    "liga": {
+     "refs": [
+      "dt 28",
+      "lc 22.20"
+     ],
+     "intervalos": [
+      [
+       "dt",
+       28,
+       null,
+       28,
+       null
+      ],
+      [
+       "lc",
+       22,
+       20,
+       22,
+       20
+      ]
+     ],
+     "titulos": [],
+     "eventos": []
+    }
    }
   ],
   "rascunho": "",
