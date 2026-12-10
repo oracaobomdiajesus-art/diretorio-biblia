@@ -1,5 +1,7 @@
 {
   "name": "diretorio-biblia",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  // Necessário para os builds de teste dos outros branches (`npx wrangler preview`)
+  "previews": {}
 }
