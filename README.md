@@ -166,6 +166,7 @@ https://diretorio-biblia.oracaobomdiajesus.workers.dev
 No painel do Cloudflare: **Workers & Pages → Create → Import a repository → diretorio-biblia**.
 Não precisa de comando de build; o `wrangler.jsonc` já diz que a pasta publicada é `public/`.
 O branch de produção (Settings → Build → Branch control) tem que ser `main`. Os outros branches viram só versões de teste (`npx wrangler preview`, que precisa do bloco `"previews": {}` no `wrangler.jsonc`).
+Depois de trocar o branch de produção, é preciso um build novo (um commit no `main` ou *Retry build*) para o site atualizar.
 
 ## Próximos passos
 
