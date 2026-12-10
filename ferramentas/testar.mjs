@@ -71,6 +71,18 @@ igual("Ap 22 qtd", c.versiculos.length, 21);
 let erro = null; try { await B.versiculo("Xyz 1.1"); } catch (e) { erro = e.message; }
 igual("erro", erro, "Referência não encontrada: Xyz 1.1");
 
+// enriquecimento
+const e = await B.enriquecimento("Rm 8.28");
+igual("títulos Rm 8.28", e.titulos.length > 0, true);
+const e2 = await B.enriquecimento("2 Co 1.9");
+igual("anotação 2 Co 1.8,9 aparece em 2 Co 1.9", e2.anotacoes.some((a) => a.id === "sofrimento-1"), true);
+const e3 = await B.enriquecimento("2 Co 1.10");
+igual("anotação não aparece em 2 Co 1.10", e3.anotacoes.some((a) => a.id === "sofrimento-1"), false);
+const e4 = await B.enriquecimento("Gn 1.1", ["tags"]);
+igual("tags Gn 1.1", e4.tags.some((t) => t.chave === "gn 1.1"), true);
+const e5 = await B.enriquecimento("Gn 7", ["filmes"]);
+igual("filmes Gn 7", e5.filmes.length > 0, true);
+
 // todos os capítulos existem e batem com a tabela
 for (const l of B.livros()) l.versiculos.forEach((n, i) => {
   const f = path.join(RAIZ, "public/almeida", l.slug, `${i + 1}.json`);
